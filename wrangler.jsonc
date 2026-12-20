@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "liyo",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    // Only these paths run the Worker first. Everything else is served straight from the edge.
+    "run_worker_first": [
+      "/",
+      "/shop",
+      "/shop/*",
+      "/guides",
+      "/guides/*",
+      "/legal/*",
+      "/api/*",
+      "/media/*",
+      "/feeds/*",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/llms.txt",
+      "/llms-full.txt",
+      "/manifest.webmanifest",
+      "/.well-known/*"
+    ]
+  },
+  // Images are kept in KV until R2 is turned on in the Cloudflare dashboard. After that, remove the slashes on the next line.
+  // "r2_buckets": [{ "binding": "MEDIA_BUCKET", "bucket_name": "liyo-media" }],
+  // No id needed: the first deploy creates this storage for you.
+  "kv_namespaces": [{ "binding": "APP_KV" }],
+  "images": { "binding": "IMAGES" },
+  "triggers": { "crons": ["0 */4 * * *"] },
+  "vars": {
+    "MOCK_MODE": "true",
+    // Your live address, for example "https://liyo.your-name.workers.dev". Needed before adding real Printful products.
+    "PUBLIC_ORIGIN": "",
+    "PAYPAL_ENV": "sandbox",
+    "FIREBASE_PROJECT_ID": "liyo-clothes",
+    "FIREBASE_DATABASE_URL": "https://liyo-clothes-default-rtdb.firebaseio.com",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "GEMINI_STYLIST_MODEL": "gemini-3.5-flash-lite",
+    "POD_PROVIDER": "printful",
+    "PAYMENT_PROVIDER": "paypal",
+    "EMAIL_FROM": "",
+    "VTON_ENABLED": "false"
+  }
+}

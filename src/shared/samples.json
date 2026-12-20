@@ -1,0 +1,667 @@
+{
+ "starter": [
+  {
+   "id": "smp-tee-white",
+   "draw": "tee",
+   "hex": "#f1f0ec",
+   "title": "White cotton tee",
+   "category": "top",
+   "sub": "T-shirt",
+   "fit": "regular",
+   "material": "Cotton jersey",
+   "formality": 2,
+   "min": 15,
+   "max": 38,
+   "vibes": [
+    "clean",
+    "basic"
+   ]
+  },
+  {
+   "id": "smp-tee-stripe",
+   "draw": "longsleeve",
+   "hex": "#ece7dc",
+   "pattern": "stripe",
+   "hex2": "#22304d",
+   "title": "Breton long sleeve",
+   "category": "top",
+   "sub": "Long sleeve",
+   "fit": "regular",
+   "material": "Cotton",
+   "formality": 2.4,
+   "min": 12,
+   "max": 26,
+   "vibes": [
+    "coastal",
+    "classic"
+   ]
+  },
+  {
+   "id": "smp-shirt-blue",
+   "draw": "shirt",
+   "hex": "#a9c3e2",
+   "title": "Blue oxford shirt",
+   "category": "top",
+   "sub": "Shirt",
+   "fit": "regular",
+   "material": "Oxford cotton",
+   "formality": 3.4,
+   "min": 13,
+   "max": 30,
+   "vibes": [
+    "smart",
+    "classic"
+   ]
+  },
+  {
+   "id": "smp-knit-rust",
+   "draw": "knit",
+   "hex": "#a4532f",
+   "title": "Rust wool knit",
+   "category": "top",
+   "sub": "Knitwear",
+   "fit": "relaxed",
+   "material": "Lambswool",
+   "pattern": "texture",
+   "formality": 2.8,
+   "min": -5,
+   "max": 17,
+   "vibes": [
+    "warm",
+    "textured"
+   ]
+  },
+  {
+   "id": "smp-hoodie-grey",
+   "draw": "hoodie",
+   "hex": "#8d8e93",
+   "title": "Grey hoodie",
+   "category": "top",
+   "sub": "Hoodie",
+   "fit": "oversized",
+   "material": "Cotton fleece",
+   "formality": 1.5,
+   "min": 2,
+   "max": 20,
+   "vibes": [
+    "street",
+    "relaxed"
+   ]
+  },
+  {
+   "id": "smp-dress-olive",
+   "draw": "dress",
+   "hex": "#575b3d",
+   "title": "Olive slip dress",
+   "category": "onepiece",
+   "sub": "Dress",
+   "fit": "regular",
+   "material": "Viscose",
+   "formality": 3.6,
+   "min": 18,
+   "max": 36,
+   "vibes": [
+    "evening",
+    "minimal"
+   ]
+  },
+  {
+   "id": "smp-jeans-indigo",
+   "draw": "trousers",
+   "hex": "#33445f",
+   "title": "Indigo straight jeans",
+   "category": "bottom",
+   "sub": "Jeans",
+   "fit": "regular",
+   "material": "Denim",
+   "pattern": "texture",
+   "formality": 2.2,
+   "min": -5,
+   "max": 27,
+   "vibes": [
+    "classic",
+    "workwear"
+   ]
+  },
+  {
+   "id": "smp-trouser-black",
+   "draw": "pleated",
+   "hex": "#1b1b1f",
+   "title": "Black pleated trousers",
+   "category": "bottom",
+   "sub": "Trousers",
+   "fit": "wide",
+   "material": "Wool blend",
+   "formality": 3.8,
+   "min": 0,
+   "max": 27,
+   "vibes": [
+    "tailored",
+    "evening"
+   ]
+  },
+  {
+   "id": "smp-chino-stone",
+   "draw": "trousers",
+   "hex": "#c2b59c",
+   "title": "Stone chinos",
+   "category": "bottom",
+   "sub": "Chinos",
+   "fit": "regular",
+   "material": "Cotton twill",
+   "formality": 2.9,
+   "min": 8,
+   "max": 32,
+   "vibes": [
+    "smart",
+    "easy"
+   ]
+  },
+  {
+   "id": "smp-shorts-navy",
+   "draw": "shorts",
+   "hex": "#26324d",
+   "title": "Navy shorts",
+   "category": "bottom",
+   "sub": "Shorts",
+   "fit": "regular",
+   "material": "Cotton",
+   "formality": 1.7,
+   "min": 22,
+   "max": 42,
+   "vibes": [
+    "summer"
+   ]
+  },
+  {
+   "id": "smp-coat-camel",
+   "draw": "coat",
+   "hex": "#b58c5c",
+   "title": "Camel overcoat",
+   "category": "outerwear",
+   "sub": "Overcoat",
+   "fit": "relaxed",
+   "material": "Wool",
+   "formality": 3.9,
+   "min": -10,
+   "max": 13,
+   "vibes": [
+    "tailored",
+    "classic"
+   ]
+  },
+  {
+   "id": "smp-jacket-denim",
+   "draw": "jacket",
+   "hex": "#5b7899",
+   "title": "Washed denim jacket",
+   "category": "outerwear",
+   "sub": "Denim jacket",
+   "fit": "boxy",
+   "material": "Denim",
+   "pattern": "texture",
+   "formality": 2,
+   "min": 8,
+   "max": 19,
+   "vibes": [
+    "workwear"
+   ]
+  },
+  {
+   "id": "smp-sneaker-white",
+   "draw": "sneaker",
+   "hex": "#eeede8",
+   "title": "White leather sneakers",
+   "category": "shoes",
+   "sub": "Sneakers",
+   "fit": "regular",
+   "material": "Leather",
+   "formality": 2.2,
+   "min": 4,
+   "max": 38,
+   "vibes": [
+    "clean"
+   ]
+  },
+  {
+   "id": "smp-boot-brown",
+   "draw": "boot",
+   "hex": "#54382a",
+   "title": "Brown chelsea boots",
+   "category": "shoes",
+   "sub": "Boots",
+   "fit": "regular",
+   "material": "Suede",
+   "formality": 3.2,
+   "min": -8,
+   "max": 20,
+   "vibes": [
+    "smart",
+    "autumn"
+   ]
+  },
+  {
+   "id": "smp-loafer-black",
+   "draw": "loafer",
+   "hex": "#1d1c1f",
+   "title": "Black loafers",
+   "category": "shoes",
+   "sub": "Loafers",
+   "fit": "regular",
+   "material": "Leather",
+   "formality": 4,
+   "min": 6,
+   "max": 32,
+   "vibes": [
+    "tailored"
+   ]
+  },
+  {
+   "id": "smp-scarf-burgundy",
+   "draw": "scarf",
+   "hex": "#632231",
+   "title": "Burgundy scarf",
+   "category": "accessory",
+   "sub": "Scarf",
+   "fit": "regular",
+   "material": "Wool",
+   "pattern": "texture",
+   "formality": 3,
+   "min": -15,
+   "max": 11,
+   "vibes": [
+    "winter"
+   ]
+  },
+  {
+   "id": "smp-cap-black",
+   "draw": "cap",
+   "hex": "#202024",
+   "title": "Black cap",
+   "category": "accessory",
+   "sub": "Cap",
+   "fit": "regular",
+   "material": "Cotton twill",
+   "formality": 1.6,
+   "min": 12,
+   "max": 42,
+   "vibes": [
+    "street"
+   ]
+  }
+ ],
+ "store": [
+  {
+   "id": "prd-twill",
+   "slug": "twill-study-hoodie",
+   "title": "Twill study hoodie",
+   "draw": "hoodie",
+   "motif": "twill",
+   "category": "top",
+   "sub": "Hoodie",
+   "fit": "oversized",
+   "material": "Heavy fleece",
+   "composition": "80% cotton, 20% polyester",
+   "gsm": 350,
+   "cost": 33.5,
+   "formality": 1.7,
+   "min": -2,
+   "max": 17,
+   "price": 72,
+   "vibes": [
+    "graphic",
+    "textile"
+   ],
+   "colors": [
+    [
+     "Stone",
+     "#b7ab97"
+    ]
+   ],
+   "short": "A close look at woven cloth. The circle appears because the weave changes direction.",
+   "desc": "This is a piece of twill, enlarged until you can follow each thread. The warp is dark, the weft is rust, and the whole picture is made by which one is on top.\n\nInside the circle the weave steeps and turns the other way. Nothing else marks it out.\n\nA large square print on a light, heavy hoodie. Easy with dark denim or black trousers.",
+   "seoTitle": "Twill weave graphic hoodie",
+   "seoDescription": "A light heavyweight hoodie printed with an enlarged twill weave in dark ink and rust. Printed to order."
+  },
+  {
+   "id": "prd-kolam",
+   "slug": "kolam-loop-tote",
+   "title": "Kolam loop tote",
+   "draw": "tote",
+   "motif": "kolam",
+   "category": "accessory",
+   "sub": "Tote bag",
+   "fit": "regular",
+   "material": "Cotton canvas",
+   "composition": "100% cotton canvas",
+   "gsm": 400,
+   "cost": 11.9,
+   "formality": 2.2,
+   "min": 5,
+   "max": 42,
+   "price": 28,
+   "vibes": [
+    "craft",
+    "geometric"
+   ],
+   "colors": [
+    [
+     "Natural",
+     "#ddd2bb"
+    ]
+   ],
+   "short": "A looping line drawn around a diamond of dots.",
+   "desc": "A kolam is drawn on the ground at a doorway, usually in rice flour: first a grid of dots, then lines that loop around every one of them.\n\nThis is our own pattern on a diamond of 41 dots, drawn in indigo with the dots left in rust.\n\nA cotton tote with room for a laptop, a market run or a change of clothes.",
+   "seoTitle": "Kolam loop cotton tote bag",
+   "seoDescription": "A natural cotton tote printed with an original kolam pattern in indigo and rust. Printed to order."
+  },
+  {
+   "id": "prd-frond",
+   "slug": "frond-crewneck",
+   "title": "Frond crewneck",
+   "draw": "sweat",
+   "motif": "frond",
+   "category": "top",
+   "sub": "Sweatshirt",
+   "fit": "relaxed",
+   "material": "Brushed fleece",
+   "composition": "80% cotton, 20% polyester",
+   "gsm": 300,
+   "cost": 27.9,
+   "formality": 2.1,
+   "min": 4,
+   "max": 20,
+   "price": 58,
+   "vibes": [
+    "tropical",
+    "quiet"
+   ],
+   "colors": [
+    [
+     "Olive",
+     "#555a3e"
+    ],
+    [
+     "Charcoal",
+     "#37373c"
+    ]
+   ],
+   "short": "One coconut frond, bending under its own weight.",
+   "desc": "Ninety-two leaflets on a single rib. Each one is drawn separately and pulled down a little by its own weight, so the frond hangs the way a real one does.\n\nPrinted in sage with a bone coloured rib on a brushed crewneck. The colours stay close together, so it reads as texture from across a room and as a leaf up close.\n\nGood with stone, cream and brown leather.",
+   "seoTitle": "Coconut frond crewneck sweatshirt",
+   "seoDescription": "A brushed crewneck sweatshirt with a large coconut frond in sage green, drawn leaf by leaf. Printed to order."
+  },
+  {
+   "id": "prd-monsoon",
+   "slug": "monsoon-tee",
+   "title": "Monsoon tee",
+   "draw": "tee",
+   "motif": "monsoon",
+   "category": "top",
+   "sub": "T-shirt",
+   "fit": "boxy",
+   "material": "Heavyweight cotton",
+   "composition": "100% ring-spun cotton",
+   "gsm": 220,
+   "cost": 15.4,
+   "formality": 2,
+   "min": 15,
+   "max": 36,
+   "price": 36,
+   "vibes": [
+    "graphic",
+    "dark"
+   ],
+   "colors": [
+    [
+     "Black",
+     "#1a1a1d"
+    ],
+    [
+     "Navy",
+     "#202b45"
+    ]
+   ],
+   "short": "Slanting rain and one dry circle, with someone standing in it.",
+   "desc": "Rain on this coast does not fall so much as arrive. This print is one downpour: hundreds of separate strokes, each with its own length, and a single dry circle where somebody has put an umbrella up.\n\nLook at the top edge of the circle and you can see the rain bouncing off.\n\nPrinted in bone, sea blue and one dot of rust on a dark tee. Wear it with stone chinos or black trousers.",
+   "seoTitle": "Monsoon rain graphic tee",
+   "seoDescription": "A dark heavyweight tee with a large print of slanting monsoon rain around one dry circle. Printed to order."
+  },
+  {
+   "id": "prd-swell",
+   "slug": "lagoon-swell-hoodie",
+   "title": "Lagoon swell hoodie",
+   "draw": "hoodie",
+   "motif": "swell",
+   "category": "top",
+   "sub": "Hoodie",
+   "fit": "oversized",
+   "material": "Heavy fleece",
+   "composition": "80% cotton, 20% polyester",
+   "gsm": 350,
+   "cost": 33.5,
+   "formality": 1.7,
+   "min": -2,
+   "max": 17,
+   "price": 72,
+   "vibes": [
+    "graphic",
+    "coastal"
+   ],
+   "colors": [
+    [
+     "Black",
+     "#1a1a1d"
+    ],
+    [
+     "Navy",
+     "#202b45"
+    ]
+   ],
+   "short": "Level lines that rise and fall like water after a boat has gone past.",
+   "desc": "There is no outline in this drawing. Fifty or so level lines get thicker and thinner, and your eye turns them into a swell moving across a lagoon.\n\nThree of the lines are blue. Everything else is bone on dark fleece.\n\nA heavy hoodie with a large round print on the chest. It layers under a coat and works with jeans or black trousers.",
+   "seoTitle": "Lagoon swell graphic hoodie",
+   "seoDescription": "A heavy dark hoodie with a round optical print of lagoon water, drawn in level lines of changing thickness. Printed to order."
+  },
+  {
+   "id": "prd-oruwa",
+   "slug": "oruwa-heavyweight-tee",
+   "title": "Oruwa heavyweight tee",
+   "draw": "tee",
+   "motif": "oruwa",
+   "category": "top",
+   "sub": "T-shirt",
+   "fit": "boxy",
+   "material": "Heavyweight cotton",
+   "composition": "100% ring-spun cotton",
+   "gsm": 220,
+   "cost": 15.4,
+   "formality": 2,
+   "min": 15,
+   "max": 36,
+   "price": 36,
+   "vibes": [
+    "coastal",
+    "graphic"
+   ],
+   "colors": [
+    [
+     "White",
+     "#f2f1ed"
+    ]
+   ],
+   "short": "The outrigger canoe of the Negombo coast, drawn in 47 lines under a low red sun.",
+   "desc": "The oruwa is a slim fishing canoe with a single outrigger and one big square sail. Boats like it still leave the Negombo coast.\n\nWe drew the sail as nothing but level lines. Each one thickens where the cloth folds away from the light, so the sail fills with wind when you stand back. The sun and its reflection are the only colour.\n\nPrinted large across the chest in two inks. It goes with indigo denim, olive or anything rust.",
+   "seoTitle": "Oruwa heavyweight graphic tee",
+   "seoDescription": "A heavyweight tee printed with the Negombo outrigger canoe in fine ink lines and a rust red sun. Printed to order."
+  },
+  {
+   "id": "prd-tide",
+   "slug": "sun-and-tide-tote",
+   "title": "Sun and tide tote",
+   "draw": "tote",
+   "motif": "tide",
+   "category": "accessory",
+   "sub": "Tote bag",
+   "fit": "regular",
+   "material": "Cotton canvas",
+   "composition": "100% cotton canvas",
+   "gsm": 400,
+   "cost": 11.9,
+   "formality": 2.2,
+   "min": 5,
+   "max": 42,
+   "price": 28,
+   "vibes": [
+    "colourful",
+    "coastal"
+   ],
+   "colors": [
+    [
+     "Natural",
+     "#ddd2bb"
+    ]
+   ],
+   "short": "A low sun over five bands of sea, cut like coloured glass.",
+   "desc": "Stained glass only works if every piece is held by a dark line, so we drew this one the same way: sixteen rays, five bands of water, and a lead line around each pane.\n\nThe colours run from pale butter to deep harbour blue. It looks best on plain natural cotton, where the light parts have something to glow against.\n\nA cotton tote with room for a laptop, a market run or a change of clothes.",
+   "seoTitle": "Sun and sea stained glass tote bag",
+   "seoDescription": "A natural cotton tote printed with an original stained glass sun over the sea. Printed to order."
+  },
+  {
+   "id": "prd-satin",
+   "slug": "satin-bow-crewneck",
+   "title": "Satin bow crewneck",
+   "draw": "sweat",
+   "motif": "satin",
+   "category": "top",
+   "sub": "Sweatshirt",
+   "fit": "relaxed",
+   "material": "Brushed fleece",
+   "composition": "80% cotton, 20% polyester",
+   "gsm": 300,
+   "cost": 27.9,
+   "formality": 2.1,
+   "min": 4,
+   "max": 20,
+   "price": 58,
+   "vibes": [
+    "soft",
+    "romantic"
+   ],
+   "colors": [
+    [
+     "Light Pink",
+     "#f5d2dc"
+    ]
+   ],
+   "short": "A big satin bow drawn with nothing but flowing lines.",
+   "desc": "There is no outline and no shading here. Thirteen lines run through each loop, and they swell and thin out the way light moves along satin.\n\nFour pinks, from rose to raspberry, printed large across the chest so the tails hang to the waist.\n\nA brushed crewneck that is soft inside. Wear it with white jeans, grey trousers or anything denim.",
+   "seoTitle": "Pink satin bow crewneck sweatshirt",
+   "seoDescription": "A soft brushed crewneck with a large pink bow drawn in flowing lines. Printed to order."
+  },
+  {
+   "id": "prd-skyturn",
+   "slug": "turning-sky-hoodie",
+   "title": "Turning sky hoodie",
+   "draw": "hoodie",
+   "motif": "skyturn",
+   "category": "top",
+   "sub": "Hoodie",
+   "fit": "oversized",
+   "material": "Heavy fleece",
+   "composition": "80% cotton, 20% polyester",
+   "gsm": 350,
+   "cost": 33.5,
+   "formality": 1.7,
+   "min": -2,
+   "max": 17,
+   "price": 72,
+   "vibes": [
+    "painterly",
+    "dreamy"
+   ],
+   "colors": [
+    [
+     "Navy",
+     "#202b45"
+    ],
+    [
+     "Black",
+     "#1a1a1d"
+    ]
+   ],
+   "short": "A moonlit sky laid down in short, turning brush strokes over still water.",
+   "desc": "Stand close and it is hundreds of separate strokes. Step back and the sky starts to turn: around the crescent, around the bright star on the left, and down to a flat line of water.\n\nThe moon is broken up on the sea below it, the way it is on any calm night on the west coast.\n\nBlues, violet and butter yellow on a heavy navy hoodie.",
+   "seoTitle": "Moonlit brush stroke sky hoodie",
+   "seoDescription": "A heavy navy hoodie with a round print of a turning night sky, drawn in brush strokes over the sea. Printed to order."
+  },
+  {
+   "id": "prd-window",
+   "slug": "hibiscus-window-tee",
+   "title": "Hibiscus window tee",
+   "draw": "tee",
+   "motif": "window",
+   "category": "top",
+   "sub": "T-shirt",
+   "fit": "boxy",
+   "material": "Heavyweight cotton",
+   "composition": "100% ring-spun cotton",
+   "gsm": 220,
+   "cost": 15.4,
+   "formality": 2,
+   "min": 15,
+   "max": 36,
+   "price": 36,
+   "vibes": [
+    "colourful",
+    "tropical"
+   ],
+   "colors": [
+    [
+     "White",
+     "#f2f1ed"
+    ]
+   ],
+   "short": "A red hibiscus in an arched stained glass window.",
+   "desc": "The shoe flower grows along half the garden walls in Sri Lanka. Here it fills a whole window: five ruffled petals cut along their veins, with two smaller blooms at the sill.\n\nEvery pane has a dark line around it, so the colour stays bright from across a street.\n\nPrinted large on a heavy white tee. Keep the rest simple: blue denim, linen trousers or a black skirt.",
+   "seoTitle": "Hibiscus stained glass graphic tee",
+   "seoDescription": "A heavyweight white tee with a large red hibiscus in an original stained glass window design. Printed to order."
+  },
+  {
+   "id": "prd-moonflower",
+   "slug": "moonflower-tee",
+   "title": "Moonflower tee",
+   "draw": "tee",
+   "motif": "moonflower",
+   "category": "top",
+   "sub": "T-shirt",
+   "fit": "boxy",
+   "material": "Heavyweight cotton",
+   "composition": "100% ring-spun cotton",
+   "gsm": 220,
+   "cost": 15.4,
+   "formality": 2,
+   "min": 15,
+   "max": 36,
+   "price": 36,
+   "vibes": [
+    "romantic",
+    "dreamy"
+   ],
+   "colors": [
+    [
+     "Orchid",
+     "#cbb7e2"
+    ],
+    [
+     "Blossom",
+     "#f3cbd6"
+    ]
+   ],
+   "short": "A glass crescent moon with a hibiscus at its heart and a bow at its foot.",
+   "desc": "Three favourite things in one drawing. The moon is cut from panes of lilac, pink and butter glass. A hibiscus opens in its curve, a ribbon is tied underneath, and three stars hang on a thread from the tip.\n\nDrawn with someone who paints in mind.\n\nPrinted large on a soft, heavy tee in lilac or pale pink. Lovely with white denim, a long skirt or sand coloured trousers.",
+   "seoTitle": "Moon and hibiscus graphic tee in lilac",
+   "seoDescription": "A soft heavyweight tee with an original stained glass moon, pink hibiscus and ribbon bow. Printed to order."
+  }
+ ]
+}

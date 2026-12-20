@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.env.local
+.dev.vars
+*.log
+.firebase/
+*service-account*.json
+artwork/
+*.tmp.json
+.playwright-mcp/

@@ -1,0 +1,127 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".write": false
+        },
+        "preferences": {
+          ".write": "auth != null && auth.uid === $uid",
+          "tempUnit": { ".validate": "newData.val() === 'C' || newData.val() === 'F'" },
+          "currency": { ".validate": "newData.isString() && newData.val().matches(/^(USD|EUR|GBP|AUD|CAD|LKR)$/)" },
+          "theme": { ".validate": "newData.isString() && newData.val().matches(/^(night|ribbon|hibiscus|cloud|moon|leaf|sun)$/)" },
+          "padTheme": { ".validate": "newData.val() === 'slate' || newData.val() === 'alabaster'" },
+          "mixStoreInMatches": { ".validate": "newData.isBoolean()" },
+          "analyticsConsent": { ".validate": "newData.isString() && newData.val().matches(/^(unset|granted|denied)$/)" },
+          "haptics": { ".validate": "newData.isBoolean()" },
+          "$other": { ".validate": false }
+        },
+        "quota": {
+          ".write": false
+        },
+        "$other": { ".validate": false }
+      }
+    },
+    "wardrobe": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".indexOn": ["category", "createdAt", "inLaundry", "wearCount"],
+        "$itemId": {
+          ".validate": "$itemId.matches(/^[A-Za-z0-9_-]{4,64}$/) && newData.hasChildren(['id', 'title', 'category', 'hexColors', 'formality', 'tempRangeC', 'createdAt', 'updatedAt'])",
+          "id": { ".validate": "newData.val() === $itemId" },
+          "imageKey": { ".validate": "newData.isString() && (newData.val() === '' || newData.val() === 'wardrobe/' + $uid + '/' + $itemId + '.webp')" },
+          "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+          "category": { ".validate": "newData.isString() && newData.val().matches(/^(top|bottom|onepiece|outerwear|shoes|accessory)$/)" },
+          "subCategory": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "primaryColors": { "$i": { ".validate": "$i.matches(/^[0-3]$/) && newData.isString() && newData.val().length <= 24" } },
+          "hexColors": { "$i": { ".validate": "$i.matches(/^[0-4]$/) && newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" } },
+          "neutrality": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1" },
+          "pattern": { ".validate": "newData.isString() && newData.val().matches(/^(solid|stripe|check|graphic|print|texture)$/)" },
+          "fit": { ".validate": "newData.isString() && newData.val().matches(/^(slim|regular|relaxed|boxy|oversized|wide)$/)" },
+          "materialGuess": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "formality": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5" },
+          "seasons": { "$i": { ".validate": "$i.matches(/^[0-3]$/) && newData.isString() && newData.val().matches(/^(spring|summer|autumn|winter)$/)" } },
+          "tempRangeC": {
+            ".validate": "newData.hasChildren(['min', 'max'])",
+            "min": { ".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 50" },
+            "max": { ".validate": "newData.isNumber() && newData.val() >= -40 && newData.val() <= 55" },
+            "$other": { ".validate": false }
+          },
+          "styleVibes": { "$i": { ".validate": "$i.matches(/^[0-5]$/) && newData.isString() && newData.val().length <= 24" } },
+          "inLaundry": { ".validate": "newData.isBoolean()" },
+          "wearCount": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+          "purchasePriceUsd": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000" },
+          "lastWornAt": { ".validate": "newData.isNumber()" },
+          "notes": { ".validate": "newData.isString() && newData.val().length <= 500" },
+          "confidence": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "lookbooks": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".indexOn": ["createdAt", "plannedDate", "occasion"],
+        "$outfitId": {
+          ".validate": "$outfitId.matches(/^[A-Za-z0-9_-]{4,64}$/) && newData.hasChildren(['id', 'name', 'occasion', 'createdAt'])",
+          "id": { ".validate": "newData.val() === $outfitId" },
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80" },
+          "occasion": { ".validate": "newData.isString() && newData.val().matches(/^(everyday|work|evening|active|travel|formal)$/)" },
+          "itemIds": { "$i": { ".validate": "$i.matches(/^([0-9]|1[01])$/) && newData.isString() && newData.val().length <= 64" } },
+          "storeProductIds": { "$i": { ".validate": "$i.matches(/^[0-5]$/) && newData.isString() && newData.val().length <= 64" } },
+          "rationale": { ".validate": "newData.isString() && newData.val().length <= 600" },
+          "harmonyType": { ".validate": "newData.isString() && newData.val().matches(/^(Monochrome|Analogous|Complementary|Neutral Anchor|Contrast)$/)" },
+          "plannedDate": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "wornDates": { "$i": { ".validate": "newData.isString() && newData.val().length <= 10" } },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "packingLists": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".indexOn": ["createdAt", "startDate"],
+        "$listId": {
+          ".validate": "$listId.matches(/^[A-Za-z0-9_-]{4,64}$/) && newData.hasChildren(['id', 'destination', 'startDate', 'endDate', 'createdAt'])",
+          "id": { ".validate": "newData.val() === $listId" },
+          "destination": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+          "lat": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+          "lon": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+          "startDate": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "endDate": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" },
+          "weatherSummary": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "itemIds": { "$i": { ".validate": "newData.isString() && newData.val().length <= 64" } },
+          "checkedIds": { "$i": { ".validate": "newData.isString() && newData.val().length <= 64" } },
+          "outfitCount": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "updatedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "products": {
+      ".write": false,
+      ".indexOn": ["status", "slug", "category", "publishedAt"]
+    },
+    "productSlugs": {
+      ".write": false
+    },
+    "orders": {
+      ".write": false,
+      ".indexOn": ["uid", "status", "createdAt", "guestEmailHash"]
+    },
+    "webhookEvents": { ".read": false, ".write": false, ".indexOn": ["at"] },
+    "aiLogs": { ".read": false, ".write": false, ".indexOn": ["at"] },
+    "adminLogs": { ".read": false, ".write": false, ".indexOn": ["at"] }
+  }
+}
