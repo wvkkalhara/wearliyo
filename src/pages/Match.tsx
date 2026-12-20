@@ -35,8 +35,8 @@ export default function Match() {
   }, [view.closetKey]);
   if (!view.list.length)
     return (
-      <Empty title="Nothing clean to match" action={<Go to="/wardrobe?add=1" className="btn btn-main">Add clothes</Go>}>
-        Add a top and a bottom, or take something out of the laundry.
+      <Empty title={view.bare ? 'Add your clothes to start matching' : 'Nothing clean to match'} action={<Go to="/wardrobe?add=1" className="btn btn-main">Add clothes</Go>}>
+        {view.bare ? 'A top, a bottom and a pair of shoes is enough. You get the best pair first, then the next best.' : 'Add a top and a bottom, or take something out of the laundry.'}
       </Empty>
     );
   return desktop ? <DesktopMatch view={view} /> : <MobileMatch view={view} />;
@@ -223,15 +223,6 @@ function Verdict({ view }: { view: OutfitView }) {
       </div>
       <p className="mb-4 text-muted">{view.scored.rationale}</p>
       <HarmonyBar list={view.list} harmony={view.scored.harmony} />
-      {view.sample && (
-        <p className="mt-4 text-sm text-muted">
-          These are starter pieces.{' '}
-          <Go to="/wardrobe?add=1" className="link text-ink">
-            Add your own clothes
-          </Go>{' '}
-          and they take over.
-        </p>
-      )}
     </div>
   );
 }

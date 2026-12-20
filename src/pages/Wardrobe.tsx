@@ -1,15 +1,15 @@
 import { Plus, SlidersHorizontal, WashingMachine } from 'lucide-react';
 import { useEffect, useMemo, useState, type DragEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { brand } from '@/config/brand.config';
 import { GarmentImage, PadToggle, Tilt } from '@/components/Garment';
 import { CATEGORY_NAMES, ItemDetail, ItemSheet } from '@/components/ItemEditor';
+import { ProductCard } from '@/components/ProductCard';
 import { takeShared, Uploader, UploadQueue } from '@/components/Uploader';
 import { Choices, Empty, Field, Go, IconButton, Sheet, useDesktop, usePage } from '@/components/ui';
-import { buildAround } from '@/lib/match';
 import { editItem, useApp } from '@/lib/store';
-import { startersFor } from '@/shared/sampleCatalog';
+import { suitedFirst } from '@/shared/sampleCatalog';
 import { CATEGORIES, SEASONS, type Category, type WardrobeItem } from '@/shared/schemas';
-import type { Matchable } from '@/shared/matching';
 
 type Sort = 'new' | 'most' | 'least' | 'color';
 interface Filters {
@@ -78,7 +78,7 @@ export default function Wardrobe() {
   const props = { items, shown, f, set, open, selected, setSelected };
   return (
     <>
-      {loaded && !items.length ? <Starter onAdd={() => open()} /> : desktop ? <DesktopWardrobe {...props} /> : <MobileWardrobe {...props} />}
+      {loaded && !items.length ? <Start onAdd={() => open()} /> : desktop ? <DesktopWardrobe {...props} /> : <MobileWardrobe {...props} />}
       <Uploader open={adding} onClose={() => setAdding(false)} initial={files} />
       {(!desktop || !items.length) && <ItemSheet id={selected} onClose={() => setSelected(null)} />}
     </>
@@ -269,40 +269,34 @@ function DesktopWardrobe({ items, shown, f, set, open, selected, setSelected }: 
   );
 }
 
-/** First visit. The starter pieces work in every tool, so nobody has to upload before they can look around. */
-function Starter({ onAdd }: { onAdd: () => void }) {
-  const go = useNavigate();
-  const wear = (p: Matchable) => {
-    buildAround(p.id);
-    void go('/match');
-  };
+/** Before the first piece is added. */
+function Start({ onAdd }: { onAdd: () => void }) {
   const wearer = useApp((s) => s.prefs.wearer);
+  const all = useApp((s) => s.products);
+  const products = suitedFirst(all, wearer, (p) => p.suits).slice(0, 4);
   return (
     <div>
       <UploadQueue onOpen={() => undefined} />
-      <div className="max-w-2xl pt-4 pb-8">
-        <h1 className="title">Start with the clothes you wore this week</h1>
-        <p className="mt-3 text-muted">Five tops, two bottoms and a pair of shoes is enough for a good match. Until then you can try everything with these starter pieces. Tap one to build an outfit around it.</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+      <Empty
+        title="Your wardrobe starts here"
+        action={
           <button type="button" className="btn btn-main" onClick={onAdd}>
             <Plus size={18} /> Add clothes
           </button>
-          <Go to="/match" className="btn btn-quiet">
-            Try Match first
-          </Go>
-          <PadToggle />
-        </div>
-      </div>
-      <ul className="lazy-grid grid grid-cols-2 gap-x-3 gap-y-5 min-[480px]:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] lg:gap-x-5 lg:gap-y-7">
-        {startersFor(wearer).map((p, i) => (
-          <li key={p.id}>
-            <button type="button" onClick={() => wear(p)} className="pad block aspect-4/5 w-full rounded-md active:opacity-80">
-              <GarmentImage piece={p} eager={i < 4} className="size-full p-[8%]" />
-            </button>
-            <p className="mt-2 truncate text-sm text-muted">{p.title}</p>
-          </li>
-        ))}
-      </ul>
+        }
+      >
+        Take a photo of something you own. We cut it out, work out what it is, and match it with the rest.
+      </Empty>
+      {products.length > 0 && (
+        <section className="mt-6">
+          <h2 className="title mb-5">New from {brand.name}</h2>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+            {products.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

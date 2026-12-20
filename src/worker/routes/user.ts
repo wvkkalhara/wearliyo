@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { matchOutfits, suggestStorePiece, type Matchable } from '../../shared/matching';
 import { buildPackingList } from '../../shared/packing';
-import { productToMatchable, starterPieces, toPublicProduct } from '../../shared/sampleCatalog';
+import { productToMatchable, toPublicProduct } from '../../shared/sampleCatalog';
 import {
   IdSchema,
   LookbookSchema,
@@ -43,6 +43,24 @@ async function tagOrGuess(env: Env, bytes: Uint8Array, type: NonNullable<ReturnT
     return { tags: mockTags(hints), tagged: false };
   }
 }
+
+/** Cuts the garment out with BiRefNet, which Cloudflare hosts. Nothing is stored here. */
+userRoutes.post('/wardrobe/cutout', async (c) => {
+  const user = await requireUser(c);
+  await rateLimit(c, 'cutout', 60, 86400, user.uid);
+  if (Number(c.req.header('Content-Length') ?? 0) > MAX_PHOTO) throw new HttpError(413, 'too_large', 'Photos can be up to 5 MB.');
+  const bytes = new Uint8Array(await c.req.arrayBuffer());
+  if (bytes.byteLength > MAX_PHOTO) throw new HttpError(413, 'too_large', 'Photos can be up to 5 MB.');
+  if (!sniffImage(bytes)) throw new HttpError(415, 'bad_image', 'Use a JPEG, PNG or WebP photo.');
+  if (!c.env.IMAGES) throw new HttpError(503, 'cutout_unavailable', 'Background removal is not available right now.');
+  try {
+    const out = await c.env.IMAGES.input(new Blob([bytes]).stream()).transform({ width: 1400, height: 1400, fit: 'scale-down', segment: 'foreground' }).output({ format: 'image/webp', quality: 92 });
+    return new Response(out.response().body, { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    console.error('cutout failed', e);
+    throw new HttpError(502, 'cutout_failed', 'The background could not be removed. Try again in a minute.');
+  }
+});
 
 userRoutes.post('/wardrobe/upload', async (c) => {
   const user = await requireUser(c);
@@ -169,9 +187,8 @@ userRoutes.post('/match', async (c) => {
   const body = await readJson(c, MatchRequestSchema);
   await useQuota(c.env, user.uid, 'matches');
   const closet = (await loadCloset(c.env, user.uid)).map(asMatchable);
-  const pool = closet.length ? closet : starterPieces;
   const ctx = { occasion: body.occasion, tempC: body.tempC, wet: body.wet, lockedIds: body.lockedIds, seed: body.seed };
-  const outfits = matchOutfits(pool, ctx);
+  const outfits = matchOutfits(closet, ctx);
   const best = outfits[0];
   if (!best) throw new HttpError(422, 'closet_empty', 'Add a top and a bottom to get an outfit.');
   let storePick = null;
@@ -236,7 +253,8 @@ userRoutes.post('/packing-list/generate', async (c) => {
   if (b.endDate < b.startDate) throw new HttpError(422, 'bad_dates', 'The return date is before you leave.');
   const days = (await getWeather(c.env, b.lat, b.lon)).daily.filter((d) => d.date >= b.startDate && d.date <= b.endDate);
   const closet = (await loadCloset(c.env, user.uid)).map(asMatchable);
-  const plan = buildPackingList(closet.length ? closet : starterPieces, days);
+  if (!closet.length) throw new HttpError(422, 'closet_empty', 'Add some clothes to your wardrobe first, then we can pack from them.');
+  const plan = buildPackingList(closet, days);
   return c.json({ ...plan, itemIds: plan.items.map((i) => i.id), days });
 });
 

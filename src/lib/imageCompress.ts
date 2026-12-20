@@ -67,6 +67,17 @@ async function under(source: HTMLCanvasElement, maxSide: number, maxBytes: numbe
   return best!;
 }
 
+/** How much of the picture is not see-through, 0 to 1. */
+export function coverage(c: HTMLCanvasElement): number {
+  const s = canvasOf(64, 64);
+  const g = s.getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(c, 0, 0, 64, 64);
+  const d = g.getImageData(0, 0, 64, 64).data;
+  let solid = 0;
+  for (let i = 3; i < d.length; i += 4) if (d[i]! > 128) solid++;
+  return solid / 4096;
+}
+
 /** Cuts away empty space around a garment after its background is gone. */
 export function trimTransparent(c: HTMLCanvasElement): HTMLCanvasElement {
   const { width: w, height: h } = c;

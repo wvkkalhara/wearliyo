@@ -204,11 +204,12 @@ export function StatusPill() {
   const signedIn = useApp((s) => Boolean(s.session));
   const waiting = signedIn || !online ? pending : 0;
   if (online && !waiting) return null;
-  const changes = waiting ? `${waiting} ${waiting === 1 ? 'change' : 'changes'} ${online ? 'saving' : 'queued'}` : '';
+  const changes = waiting ? `${waiting} ${waiting === 1 ? 'change' : 'changes'} ${online ? 'left' : 'waiting'}` : '';
   return (
     <span role="status" className="inline-flex h-8 items-center gap-2 rounded-full border border-white/14 px-3 text-[0.8125rem] whitespace-nowrap text-muted">
       <span className={`size-2 rounded-full ${online ? 'working bg-accent' : 'bg-bad'}`} />
-      {online ? changes : changes ? `Offline • ${changes}` : 'Offline'}
+      {online ? 'Saving' : 'Offline'}
+      {changes && <span className="hidden lg:inline">{changes}</span>}
     </span>
   );
 }

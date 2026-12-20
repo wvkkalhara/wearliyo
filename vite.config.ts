@@ -41,18 +41,6 @@ export default defineConfig({
     react(),
     tailwindcss(),
     brandPlugin(),
-    {
-      // The background remover bundles a package that needs `unsafe-eval`. Swap it so the strict policy can stay.
-      name: 'safe-ndarray',
-      enforce: 'pre' as const,
-      transform(code: string, id: string) {
-        if (!/@imgly[\\/]background-removal[\\/]dist[\\/]index\.mjs/.test(id)) return null;
-        const mark = 'var require_ndarray = __commonJS({';
-        if (!code.includes(mark)) throw new Error('background-removal changed: check the ndarray replacement in vite.config.ts');
-        const shim = fileURLToPath(new URL('./src/lib/safeNdarray.ts', import.meta.url)).replaceAll('\\', '/');
-        return { code: `import safeNdarray from ${JSON.stringify(shim)};\n${code.replace(mark, () => `var require_ndarray = () => safeNdarray;\nvar unused_ndarray = __commonJS({`)}`, map: null };
-      },
-    },
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',
@@ -62,9 +50,9 @@ export default defineConfig({
       // The Worker builds the manifest from brand.config.ts.
       manifest: false,
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,woff2}', 'samples/starter/*.webp', 'icons/icon-192.png', 'favicon.png'],
+        globPatterns: ['**/*.{js,css,html,woff2}', 'icons/icon-192.png', 'favicon.png'],
         // Heavy features load when they are first used.
-        globIgnores: ['**/bgRemoval-*', '**/ort*', '**/Admin*', '**/webgpu*', '**/*.wasm'],
+        globIgnores: ['**/Admin*'],
         maximumFileSizeToCacheInBytes: 1_500_000,
       },
       devOptions: { enabled: false },

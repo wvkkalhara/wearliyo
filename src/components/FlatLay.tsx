@@ -12,9 +12,10 @@ type Spot = [left: number, top: number, width: number, height: number, tilt: num
 function spotsFor(p: Pieces): Record<Slot, Spot> {
   const layer = Boolean(p.outerwear);
   const dress = p.top?.category === 'onepiece';
+  const solo = Boolean(p.top) && !dress && !p.bottom && !p.outerwear && !p.shoes && !p.accessory;
   return {
     outerwear: layer ? [3, 5, 44, 50, -4] : [3, 6, 21, 30, 0],
-    top: dress ? [layer ? 40 : 26, 6, 48, 82, 1] : [layer ? 42 : 25, 4, 50, 45, layer ? 2 : 0],
+    top: solo ? [5, 6, 62, 74, 0] : dress ? [layer ? 40 : 26, 6, 48, 82, 1] : [layer ? 42 : 25, 4, 50, 45, layer ? 2 : 0],
     bottom: [31, 45, 37, 53, 0],
     shoes: [70, 66, 27, 28, 6],
     accessory: [4, 64, 25, 28, -8],

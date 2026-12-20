@@ -186,7 +186,7 @@ export function Uploader({ open, onClose, initial }: { open: boolean; onClose: (
             </button>
           </div>
         ))}
-      {!rows.length && <p className="mt-4 text-sm text-muted">Lay one piece flat on a plain surface in daylight. The background is removed on your device, then the photo goes to your private wardrobe.</p>}
+      {!rows.length && <p className="mt-4 text-sm text-muted">Lay one piece flat on a plain surface in daylight. We cut it out neatly, work out what it is, and keep it in your private wardrobe.</p>}
 
       {current && (
         <>
@@ -200,7 +200,7 @@ export function Uploader({ open, onClose, initial }: { open: boolean; onClose: (
             </button>
           </div>
           <div className="mt-2">
-            <Switch checked={current.cut} onChange={(cut) => update(current.key, { cut })} label="Remove the background" hint="Happens on your device. The first time downloads about 56 MB, so use Wi-Fi if you can." />
+            <Switch checked={current.cut} onChange={(cut) => update(current.key, { cut })} label="Remove the background" hint="Takes a few seconds. Works best with one piece per photo." />
           </div>
         </>
       )}
@@ -239,7 +239,7 @@ export function Uploader({ open, onClose, initial }: { open: boolean; onClose: (
   );
 }
 
-const STAGE: Record<UploadJob['stage'], string> = { queued: 'Waiting', cutting: 'Removing background', saving: 'Saving', tagging: 'Reading tags', done: 'Added', waiting: 'Saved on this device', failed: 'Not added' };
+const STAGE: Record<UploadJob['stage'], string> = { queued: 'Waiting', cutting: 'Removing background', saving: 'Saving', tagging: 'Working out what it is', done: 'Added', waiting: 'Saved on this device', failed: 'Not added' };
 export function UploadQueue({ onOpen }: { onOpen: (id: string) => void }) {
   const uploads = useApp((s) => s.uploads);
   if (!uploads.length) return null;
@@ -272,7 +272,7 @@ export function UploadQueue({ onOpen }: { onOpen: (id: string) => void }) {
                 ) : (
                   ['cutting', 'saving', 'tagging'].includes(u.stage) && (
                     <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-white/12">
-                      <span className={`block h-full bg-accent ${u.stage === 'tagging' ? 'working' : ''}`} style={{ width: `${Math.max(6, u.progress * 100)}%` }} />
+                      <span className={`block h-full bg-accent ${u.stage === 'saving' ? '' : 'working'}`} style={{ width: `${Math.max(6, u.progress * 100)}%` }} />
                     </span>
                   )
                 )}

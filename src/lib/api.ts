@@ -105,6 +105,7 @@ export const api = {
     return (await (await call('/wardrobe/upload', { method: 'POST', body: f })).json()) as { item: WardrobeItem; tagged: boolean };
   },
   photo: async (uid: string, id: string) => (await call(`/media/wardrobe/${uid}/${id}`)).blob(),
+  cutout: async (photo: Blob): Promise<Blob> => (await call('/wardrobe/cutout', { method: 'POST', headers: { 'Content-Type': photo.type }, body: photo })).blob(),
   retag: (id: string) => send<{ item: WardrobeItem }>('POST', `/wardrobe/${id}/retag`),
   pull: () => get<{ items: WardrobeItem[]; lookbooks: Lookbook[]; packingLists: PackingList[]; preferences: Preferences | null }>('/sync/pull'),
   push: (mutations: SyncMutation[]) => send<{ ok: true }>('POST', '/sync/push', { mutations }),

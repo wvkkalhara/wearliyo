@@ -4,11 +4,10 @@ import type { Matchable } from '@/shared/matching';
 import type { Slot } from '@/shared/schemas';
 import { canvasOf } from './imageCompress';
 import { getState, peekPhoto, photoUrl } from './store';
-import { productImage, starterImage } from '@/shared/sampleCatalog';
+import { productImage } from '@/shared/sampleCatalog';
 
 type PieceRef = Pick<Matchable, 'id' | 'source'>;
 export function peekPiece(p: PieceRef, size: 'thumb' | 'photo' = 'photo'): string | undefined {
-  if (p.source === 'sample') return starterImage(p.id);
   if (p.source === 'store') {
     const product = getState().products.find((x) => x.id === p.id);
     return product && productImage(product);

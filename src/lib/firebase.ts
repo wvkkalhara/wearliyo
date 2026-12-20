@@ -1,17 +1,11 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
-  createUserWithEmailAndPassword,
   deleteUser,
-  EmailAuthProvider,
   getAuth,
   GoogleAuthProvider,
-  linkWithCredential,
   linkWithPopup,
   onAuthStateChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
   signInAnonymously,
-  signInWithEmailAndPassword,
   signInWithPopup,
   signOut as fbSignOut,
   type User,
@@ -59,17 +53,6 @@ export async function google(): Promise<User> {
   }
   return (await signInWithPopup(auth, provider)).user;
 }
-export async function emailSignUp(email: string, password: string): Promise<User> {
-  const user = auth.currentUser;
-  const created = user?.isAnonymous
-    ? (await linkWithCredential(user, EmailAuthProvider.credential(email, password))).user
-    : (await createUserWithEmailAndPassword(auth, email, password)).user;
-  await sendEmailVerification(created).catch(() => undefined);
-  await created.getIdToken(true);
-  return created;
-}
-export const emailSignIn = async (email: string, password: string) => (await signInWithEmailAndPassword(auth, email, password)).user;
-export const resetPassword = (email: string) => sendPasswordResetEmail(auth, email);
 export const signOut = () => fbSignOut(auth);
 export const removeUser = async () => {
   if (auth.currentUser) await deleteUser(auth.currentUser);
@@ -78,9 +61,6 @@ export const removeUser = async () => {
 export function authMessage(e: unknown): string {
   const code = (e as { code?: string }).code ?? '';
   const known: Record<string, string> = {
-    'auth/invalid-credential': 'That email and password do not match an account.',
-    'auth/email-already-in-use': 'There is already an account with that email. Sign in instead.',
-    'auth/weak-password': 'Use at least six characters for your password.',
     'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
     'auth/popup-closed-by-user': 'The Google window closed before you finished.',
     'auth/cancelled-popup-request': 'The Google window closed before you finished.',

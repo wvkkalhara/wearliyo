@@ -55,10 +55,10 @@ export async function attachImages(env: Env, product: Product, images: StudioIma
   if (first) {
     const hexes = [product.variants[0]!.colorHex];
     const [tags, copy] = await Promise.all([
-      tagGarment(env, first, { fileName: blankName, hexColors: hexes }),
-      writeProductCopy(env, { name: product.title, blank: blankName, composition: product.fabricSpec.composition, gsm: product.fabricSpec.gsm }, first),
+      tagGarment(env, first, { fileName: blankName, hexColors: hexes }).catch(() => product.tags),
+      writeProductCopy(env, { name: product.title, blank: blankName, composition: product.fabricSpec.composition, gsm: product.fabricSpec.gsm }, first).catch(() => product),
     ]);
-    next = { ...next, category: tags.category, tags: { ...tags, title: product.title, hexColors: hexes, pattern: 'graphic' }, shortSummary: copy.shortSummary, description: copy.description, seoTitle: copy.seoTitle, seoDescription: copy.seoDescription };
+    next = { ...next, category: product.category, tags: { ...tags, category: product.category, title: product.title, hexColors: hexes, pattern: 'graphic' }, shortSummary: copy.shortSummary, description: copy.description, seoTitle: copy.seoTitle, seoDescription: copy.seoDescription };
   }
   await getStore(env).set(`products/${next.id}`, next);
   return next;

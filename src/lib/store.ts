@@ -1,5 +1,4 @@
 import { useSyncExternalStore } from 'react';
-import { starterPieces, startersFor } from '@/shared/sampleCatalog';
 import { colorName, neutralityOf } from '@/shared/colorHarmony';
 import { guessFromName } from '@/shared/guessTags';
 import { seasonsFor } from '@/shared/sampleCatalog';
@@ -184,7 +183,8 @@ export function draftItem(id: string, fileName: string, hexColors: string[]): Wa
   const now = Date.now();
   return WardrobeItemSchema.parse({
     id,
-    title: `${color[0]!.toUpperCase()}${color.slice(1)} ${guess.sub.toLowerCase()}`,
+    // Only name it when the file name says what it is. A wrong name looks worse than a plain one.
+    title: `${color[0]!.toUpperCase()}${color.slice(1)} ${matched ? guess.sub.toLowerCase() : 'piece'}`,
     category: guess.category,
     subCategory: guess.sub,
     primaryColors: [...new Set(hexColors.map(colorName))],
@@ -275,15 +275,13 @@ export function setPrefs(patch: Partial<Preferences>): void {
   void kvSet('prefs', prefs).then(() => queue({ kind: 'prefs.put', value: prefs }));
 }
 
-/** The person's own pieces, or the starter capsule until they add one. */
+/** The person's own pieces, ready for matching. */
 let closetFor: WardrobeItem[] | null = null;
-let closetWearer: Preferences['wearer'] = 'any';
-let closetValue: Matchable[] = starterPieces;
+let closetValue: Matchable[] = [];
 export function selectCloset(s: AppState): Matchable[] {
-  if (s.items !== closetFor || s.prefs.wearer !== closetWearer) {
+  if (s.items !== closetFor) {
     closetFor = s.items;
-    closetWearer = s.prefs.wearer;
-    closetValue = s.items.length ? s.items.map((i) => ({ ...i, source: 'closet' as const })) : startersFor(closetWearer);
+    closetValue = s.items.map((i) => ({ ...i, source: 'closet' as const }));
   }
   return closetValue;
 }

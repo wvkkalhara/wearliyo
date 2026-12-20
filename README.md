@@ -46,7 +46,7 @@ node -e "console.log(crypto.randomBytes(32).toString('hex'))"
 
 In the Firebase console for the project:
 
-1. Authentication, Sign-in method: turn on Google, Email/Password and Anonymous.
+1. Authentication, Sign-in method: turn on Google and Anonymous. People sign in with Google only. Anonymous keeps a guest's clothes until they do.
 2. Authentication, Settings, Authorised domains: add your `workers.dev` address and `wearliyo.com`.
 3. Publish the database rules:
 
@@ -196,6 +196,6 @@ wrangler.jsonc, vite.config.ts
 
 ## Known limits
 
-- Background removal runs on the phone itself. The first use downloads about 56 MB, and a photo then takes roughly half a minute on a mid-range laptop.
+- Background removal and recognition need a connection. Cloudflare includes 5,000 image jobs a month and 10,000 AI units a day for free. Past that, photos are kept with their background and tags are guessed from colour.
+- A photo of someone wearing clothes keeps the person in the cut-out. One piece laid flat or on a hanger looks best.
 - Virtual try-on has an adapter but no screen. `VTON_ENABLED` stays `"false"`.
-- `npm audit` reports issues in the Zod copy inside `@imgly/background-removal`. The app's own checks use a separate, current version.

@@ -75,9 +75,11 @@ async function withGuest(signIn: () => Promise<{ uid: string }>): Promise<void> 
   await enter({ uid: user.uid, kind: 'firebase', guest: false }, guestToken);
 }
 export const signInGoogle = async () => withGuest((await fb()).google);
-export const signUpEmail = async (e: string, p: string) => withGuest(async () => (await fb()).emailSignUp(e, p));
-export const signInEmail = async (e: string, p: string) => withGuest(async () => (await fb()).emailSignIn(e, p));
-export const resetPassword = async (e: string) => (await fb()).resetPassword(e);
+/** Fetches the sign-in code early. Failing is fine, because the button tries again. */
+export const warmSignIn = () => fb().then(
+  () => undefined,
+  () => undefined,
+);
 export const authMessage = async (e: unknown) => (await fb()).authMessage(e);
 
 /** Local development only. The Worker refuses these identities on any public address. */

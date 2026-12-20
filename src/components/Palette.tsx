@@ -4,7 +4,7 @@ import { CornerDownLeft, Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { guides } from '@/config/guides';
-import { buildAround, shuffle } from '@/lib/match';
+import { shuffle } from '@/lib/match';
 import { selectCloset, setPrefs, useApp } from '@/lib/store';
 import { productImage } from '@/shared/sampleCatalog';
 import { MORE } from '@/shells/links';
@@ -53,11 +53,11 @@ function Results({ onClose }: { onClose: () => void }) {
       ...products.map((p) => ({ id: p.id, group: 'Shop', label: p.title, detail: p.shortSummary, image: <img src={productImage(p)} alt="" className="size-full object-contain" />, run: () => void go(`/shop/${p.slug}`) })),
       ...closet.map((i) => ({
         id: i.id,
-        group: i.source === 'sample' ? 'Starter pieces' : 'Wardrobe',
+        group: 'Wardrobe',
         label: i.title,
         detail: i.primaryColors.join(', '),
         image: <GarmentImage piece={i} className="size-full" />,
-        run: () => (i.source === 'sample' ? (buildAround(i.id), void go('/match')) : void go(`/wardrobe?item=${i.id}`)),
+        run: () => void go(`/wardrobe?item=${i.id}`),
       })),
       ...guides.map((g) => ({ id: g.slug, group: 'Guides', label: g.title, run: () => void go(`/guides/${g.slug}`) })),
     ];

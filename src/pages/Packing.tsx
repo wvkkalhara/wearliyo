@@ -7,7 +7,6 @@ import { api } from '@/lib/api';
 import { buzz } from '@/lib/haptics';
 import { getState, newId, putPack, removePack, selectCloset, today, toast, useApp } from '@/lib/store';
 import { buildPackingList, summarizeDays } from '@/shared/packing';
-import { starterPieces } from '@/shared/sampleCatalog';
 import type { PackingList, Place } from '@/shared/schemas';
 
 const ESSENTIALS = ['Underwear and socks', 'Sleepwear', 'Phone charger', 'Toiletries', 'Documents'];
@@ -128,7 +127,7 @@ function NewTrip({ onMade }: { onMade: (id: string) => void }) {
 function List({ pack }: { pack: PackingList }) {
   const closet = useApp(selectCloset);
   const items = useMemo(() => {
-    const all = new Map([...starterPieces, ...closet].map((p) => [p.id, p]));
+    const all = new Map(closet.map((p) => [p.id, p]));
     return pack.itemIds.flatMap((id) => all.get(id) ?? []);
   }, [closet, pack.itemIds]);
   const checked = new Set(pack.checkedIds);

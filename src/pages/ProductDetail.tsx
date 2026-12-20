@@ -263,12 +263,11 @@ function CompleteLook({ product }: { product: PublicProduct }) {
   // Judge it in weather it is made for, not in whatever today happens to be.
   const tempC = now >= min && now <= max ? now : (min + max) / 2;
   const looks = useMemo(() => completeTheLook(productToMatchable(product), closet, { occasion: 'everyday', tempC, wet: isWet(w) }, 3), [product, closet, tempC, w]);
-  if (!looks.length) return null;
-  const sample = closet[0]?.source === 'sample';
+  if (!closet.length || !looks.length) return null;
   return (
     <section className="mt-20">
-      <h2 className="title">{sample ? 'How it wears' : 'With what you own'}</h2>
-      <p className="mt-2 mb-6 max-w-[60ch] text-muted">{sample ? 'Matched with our starter pieces. Add your clothes to see it with yours.' : 'Outfits made from your wardrobe and this piece.'}</p>
+      <h2 className="title">With what you own</h2>
+      <p className="mt-2 mb-6 max-w-[60ch] text-muted">Outfits made from your wardrobe and this piece.</p>
       <ul className="hscroll -mx-4 flex snap-x gap-4 scroll-px-4 px-4 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:px-0">
         {looks.map((o) => (
           <li key={o.signature} className="w-[72%] shrink-0 snap-start lg:w-auto">

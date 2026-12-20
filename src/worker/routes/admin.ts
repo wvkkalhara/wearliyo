@@ -61,7 +61,9 @@ adminRoutes.post('/products/generate', async (c) => {
   const earlier = body.replaces ? parseProduct(await store.get(`products/${body.replaces}`)) : null;
   if (earlier) slug = earlier.slug;
   else if (await store.get(`productSlugs/${slug}`)) slug = `${slug}-${randomId().slice(0, 4)}`;
-  const { guess } = guessFromName(blank.kind || blank.name);
+  // The garment's own name says the most. Its type label covers names that do not.
+  const named = guessFromName(blank.name);
+  const { guess } = named.matched ? named : guessFromName(blank.kind);
   const hex = chosen[0]!.colorHex;
   const printify = pod.name === 'printify' ? `PFY-${body.blankId.replace(':', '-')}-` : 'LY-';
   const draft: Product = ProductSchema.parse({

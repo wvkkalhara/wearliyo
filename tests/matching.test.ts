@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { analyzeHarmony, colorName, suggestPairings } from '../src/shared/colorHarmony';
 import { completeTheLook, matchOutfits, scoreOutfit, suggestStorePiece, weatherFit, type Matchable } from '../src/shared/matching';
 import { buildPackingList, countOutfits } from '../src/shared/packing';
-import { productToMatchable, sampleProducts, starterPieces } from '../src/shared/sampleCatalog';
+import { productToMatchable, sampleProducts } from '../src/shared/sampleCatalog';
 import { SyncMutationSchema, WardrobeItemSchema } from '../src/shared/schemas';
+import { testCloset } from './wardrobe';
 
 const mild = { occasion: 'everyday' as const, tempC: 18 };
-const one = (id: string) => starterPieces.find((p) => p.id === id)!;
+const one = (id: string) => testCloset.find((p) => p.id === id)!;
 
 describe('colour harmony', () => {
   it('names the relationship', () => {
@@ -29,27 +30,27 @@ describe('colour harmony', () => {
 
 describe('matcher', () => {
   it('gives the same outfits for the same seed', () => {
-    const run = () => matchOutfits(starterPieces, { ...mild, seed: 7, now: 1 }).map((o) => o.signature);
+    const run = () => matchOutfits(testCloset, { ...mild, seed: 7, now: 1 }).map((o) => o.signature);
     expect(run()).toEqual(run());
   });
   it('shuffles to something new when asked to avoid what was seen', () => {
-    const first = matchOutfits(starterPieces, { ...mild, seed: 1 }, 1)[0]!;
-    const next = matchOutfits(starterPieces, { ...mild, seed: 2, avoid: [first.signature] }, 1)[0]!;
+    const first = matchOutfits(testCloset, { ...mild, seed: 1 }, 1)[0]!;
+    const next = matchOutfits(testCloset, { ...mild, seed: 2, avoid: [first.signature] }, 1)[0]!;
     expect(next.signature).not.toBe(first.signature);
   });
   it('keeps locked pieces in every result', () => {
-    for (const o of matchOutfits(starterPieces, { ...mild, seed: 3, lockedIds: ['smp-knit-rust'] })) expect(o.pieces.top?.id).toBe('smp-knit-rust');
+    for (const o of matchOutfits(testCloset, { ...mild, seed: 3, lockedIds: ['smp-knit-rust'] })) expect(o.pieces.top?.id).toBe('smp-knit-rust');
   });
   it('leaves out laundry', () => {
-    const dirty = starterPieces.map((p) => (p.id === 'smp-tee-white' ? { ...p, inLaundry: true } : p));
+    const dirty = testCloset.map((p) => (p.id === 'smp-tee-white' ? { ...p, inLaundry: true } : p));
     for (const o of matchOutfits(dirty, { ...mild, tempC: 28 })) expect(o.pieces.top?.id).not.toBe('smp-tee-white');
   });
   it('adds a layer in the cold and drops it in the heat', () => {
-    expect(matchOutfits(starterPieces, { ...mild, tempC: 3 }, 1)[0]!.pieces.outerwear).toBeDefined();
-    expect(matchOutfits(starterPieces, { ...mild, tempC: 31 }, 1)[0]!.pieces.outerwear).toBeUndefined();
+    expect(matchOutfits(testCloset, { ...mild, tempC: 3 }, 1)[0]!.pieces.outerwear).toBeDefined();
+    expect(matchOutfits(testCloset, { ...mild, tempC: 31 }, 1)[0]!.pieces.outerwear).toBeUndefined();
   });
   it('never puts trousers under a dress unless they are locked', () => {
-    for (const o of matchOutfits(starterPieces, { ...mild, tempC: 25, lockedIds: ['smp-dress-olive'] })) expect(o.pieces.bottom).toBeUndefined();
+    for (const o of matchOutfits(testCloset, { ...mild, tempC: 25, lockedIds: ['smp-dress-olive'] })) expect(o.pieces.bottom).toBeUndefined();
   });
   it('prefers clothes made for the weather', () => {
     expect(weatherFit(one('smp-tee-white'), 25)).toBe(1);
@@ -62,12 +63,12 @@ describe('matcher', () => {
     expect(rationale).not.toContain('Light enough');
   });
   it('ranks different pairs, best first, and moves on when a piece is unavailable', () => {
-    const list = matchOutfits(starterPieces, { ...mild, now: 1, onePerPair: true }, 10);
+    const list = matchOutfits(testCloset, { ...mild, now: 1, onePerPair: true }, 10);
     const pairs = list.map((o) => `${o.pieces.top?.id}|${o.pieces.bottom?.id}`);
     expect(new Set(pairs).size).toBe(pairs.length);
     expect(list.map((o) => o.score)).toEqual([...list.map((o) => o.score)].sort((a, b) => b - a));
     const gone = list[0]!.pieces.top!.id;
-    const next = matchOutfits(starterPieces.map((p) => (p.id === gone ? { ...p, inLaundry: true } : p)), { ...mild, now: 1, onePerPair: true }, 1)[0]!;
+    const next = matchOutfits(testCloset.map((p) => (p.id === gone ? { ...p, inLaundry: true } : p)), { ...mild, now: 1, onePerPair: true }, 1)[0]!;
     expect(next.pieces.top!.id).toBe(list.find((o) => o.pieces.top!.id !== gone)!.pieces.top!.id);
   });
   it('copes with an empty or tiny closet', () => {
@@ -76,7 +77,7 @@ describe('matcher', () => {
   });
   it('builds looks around a shop piece', () => {
     const store = sampleProducts().map(productToMatchable);
-    for (const s of store) expect(completeTheLook(s, starterPieces, mild).every((o) => Object.values(o.pieces).some((p) => p.id === s.id))).toBe(true);
+    for (const s of store) expect(completeTheLook(s, testCloset, mild).every((o) => Object.values(o.pieces).some((p) => p.id === s.id))).toBe(true);
     const best = matchOutfits([one('smp-tee-white'), one('smp-jeans-indigo')], { ...mild, tempC: 8 }, 1)[0]!;
     const pick = suggestStorePiece(best, store, { ...mild, tempC: 8 });
     if (pick) expect(pick.reason.length).toBeGreaterThan(5);
@@ -87,7 +88,7 @@ describe('packing', () => {
   const day = (date: string, minC: number, maxC: number) => ({ date, minC, maxC, rainMm: 0, code: 0 });
   const trip = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25'].map((d) => day(d, 9, 17));
   it('covers every day with fewer pieces than outfits worn', () => {
-    const r = buildPackingList(starterPieces, trip);
+    const r = buildPackingList(testCloset, trip);
     expect(r.outfitCount).toBeGreaterThanOrEqual(trip.length);
     expect(r.items.length).toBeLessThanOrEqual(10);
     expect(countOutfits(r.items)).toBe(r.outfitCount);

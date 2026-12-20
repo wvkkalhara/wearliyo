@@ -1,0 +1,394 @@
+[
+  {
+    "id": "smp-tee-white",
+    "draw": "tee",
+    "hex": "#f1f0ec",
+    "title": "White cotton tee",
+    "category": "top",
+    "sub": "T-shirt",
+    "fit": "regular",
+    "material": "Cotton jersey",
+    "formality": 2,
+    "min": 15,
+    "max": 38,
+    "vibes": [
+      "clean",
+      "basic"
+    ]
+  },
+  {
+    "id": "smp-tee-stripe",
+    "draw": "longsleeve",
+    "hex": "#ece7dc",
+    "pattern": "stripe",
+    "hex2": "#22304d",
+    "title": "Breton long sleeve",
+    "category": "top",
+    "sub": "Long sleeve",
+    "fit": "regular",
+    "material": "Cotton",
+    "formality": 2.4,
+    "min": 12,
+    "max": 26,
+    "vibes": [
+      "coastal",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-shirt-blue",
+    "draw": "shirt",
+    "hex": "#a9c3e2",
+    "title": "Blue oxford shirt",
+    "category": "top",
+    "sub": "Shirt",
+    "fit": "regular",
+    "material": "Oxford cotton",
+    "formality": 3.4,
+    "min": 13,
+    "max": 30,
+    "vibes": [
+      "smart",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-knit-rust",
+    "draw": "knit",
+    "hex": "#a4532f",
+    "title": "Rust wool knit",
+    "category": "top",
+    "sub": "Knitwear",
+    "fit": "relaxed",
+    "material": "Lambswool",
+    "pattern": "texture",
+    "formality": 2.8,
+    "min": -5,
+    "max": 17,
+    "vibes": [
+      "warm",
+      "textured"
+    ]
+  },
+  {
+    "id": "smp-hoodie-grey",
+    "draw": "hoodie",
+    "hex": "#8d8e93",
+    "title": "Grey hoodie",
+    "category": "top",
+    "sub": "Hoodie",
+    "fit": "oversized",
+    "material": "Cotton fleece",
+    "formality": 1.5,
+    "min": 2,
+    "max": 20,
+    "vibes": [
+      "street",
+      "relaxed"
+    ]
+  },
+  {
+    "id": "smp-jeans-indigo",
+    "draw": "trousers",
+    "hex": "#33445f",
+    "title": "Indigo straight jeans",
+    "category": "bottom",
+    "sub": "Jeans",
+    "fit": "regular",
+    "material": "Denim",
+    "pattern": "texture",
+    "formality": 2.2,
+    "min": -5,
+    "max": 27,
+    "vibes": [
+      "classic",
+      "workwear"
+    ]
+  },
+  {
+    "id": "smp-trouser-black",
+    "draw": "pleated",
+    "hex": "#1b1b1f",
+    "title": "Black pleated trousers",
+    "category": "bottom",
+    "sub": "Trousers",
+    "fit": "wide",
+    "material": "Wool blend",
+    "formality": 3.8,
+    "min": 0,
+    "max": 27,
+    "vibes": [
+      "tailored",
+      "evening"
+    ]
+  },
+  {
+    "id": "smp-chino-stone",
+    "draw": "trousers",
+    "hex": "#c2b59c",
+    "title": "Stone chinos",
+    "category": "bottom",
+    "sub": "Chinos",
+    "fit": "regular",
+    "material": "Cotton twill",
+    "formality": 2.9,
+    "min": 8,
+    "max": 32,
+    "vibes": [
+      "smart",
+      "easy"
+    ]
+  },
+  {
+    "id": "smp-shorts-navy",
+    "draw": "shorts",
+    "hex": "#26324d",
+    "title": "Navy shorts",
+    "category": "bottom",
+    "sub": "Shorts",
+    "fit": "regular",
+    "material": "Cotton",
+    "formality": 1.7,
+    "min": 22,
+    "max": 42,
+    "vibes": [
+      "summer"
+    ]
+  },
+  {
+    "id": "smp-coat-camel",
+    "draw": "coat",
+    "hex": "#b58c5c",
+    "title": "Camel overcoat",
+    "category": "outerwear",
+    "sub": "Overcoat",
+    "fit": "relaxed",
+    "material": "Wool",
+    "formality": 3.9,
+    "min": -10,
+    "max": 13,
+    "vibes": [
+      "tailored",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-jacket-denim",
+    "draw": "jacket",
+    "hex": "#5b7899",
+    "title": "Washed denim jacket",
+    "category": "outerwear",
+    "sub": "Denim jacket",
+    "fit": "boxy",
+    "material": "Denim",
+    "pattern": "texture",
+    "formality": 2,
+    "min": 8,
+    "max": 19,
+    "vibes": [
+      "workwear"
+    ]
+  },
+  {
+    "id": "smp-sneaker-white",
+    "draw": "sneaker",
+    "hex": "#eeede8",
+    "title": "White leather sneakers",
+    "category": "shoes",
+    "sub": "Sneakers",
+    "fit": "regular",
+    "material": "Leather",
+    "formality": 2.2,
+    "min": 4,
+    "max": 38,
+    "vibes": [
+      "clean"
+    ]
+  },
+  {
+    "id": "smp-boot-brown",
+    "draw": "boot",
+    "hex": "#54382a",
+    "title": "Brown chelsea boots",
+    "category": "shoes",
+    "sub": "Boots",
+    "fit": "regular",
+    "material": "Suede",
+    "formality": 3.2,
+    "min": -8,
+    "max": 20,
+    "vibes": [
+      "smart",
+      "autumn"
+    ]
+  },
+  {
+    "id": "smp-loafer-black",
+    "draw": "loafer",
+    "hex": "#1d1c1f",
+    "title": "Black loafers",
+    "category": "shoes",
+    "sub": "Loafers",
+    "fit": "regular",
+    "material": "Leather",
+    "formality": 4,
+    "min": 6,
+    "max": 32,
+    "vibes": [
+      "tailored"
+    ]
+  },
+  {
+    "id": "smp-scarf-burgundy",
+    "draw": "scarf",
+    "hex": "#632231",
+    "title": "Burgundy scarf",
+    "category": "accessory",
+    "sub": "Scarf",
+    "fit": "regular",
+    "material": "Wool",
+    "pattern": "texture",
+    "formality": 3,
+    "min": -15,
+    "max": 11,
+    "vibes": [
+      "winter"
+    ]
+  },
+  {
+    "id": "smp-cap-black",
+    "draw": "cap",
+    "hex": "#202024",
+    "title": "Black cap",
+    "category": "accessory",
+    "sub": "Cap",
+    "fit": "regular",
+    "material": "Cotton twill",
+    "formality": 1.6,
+    "min": 12,
+    "max": 42,
+    "vibes": [
+      "street"
+    ]
+  },
+  {
+    "id": "smp-tee-blush",
+    "draw": "tee",
+    "hex": "#f2c6d3",
+    "title": "Blush cotton tee",
+    "category": "top",
+    "sub": "T-shirt",
+    "fit": "slim",
+    "material": "Cotton jersey",
+    "formality": 2.2,
+    "min": 15,
+    "max": 38,
+    "vibes": [
+      "soft",
+      "romantic"
+    ]
+  },
+  {
+    "id": "smp-knit-lilac",
+    "draw": "knit",
+    "hex": "#cbb7e2",
+    "title": "Lilac soft knit",
+    "category": "top",
+    "sub": "Knitwear",
+    "fit": "relaxed",
+    "material": "Cotton blend",
+    "formality": 2.8,
+    "min": 2,
+    "max": 21,
+    "vibes": [
+      "soft",
+      "cosy"
+    ],
+    "pattern": "texture"
+  },
+  {
+    "id": "smp-dress-rose",
+    "draw": "dress",
+    "hex": "#e79ab2",
+    "title": "Rose slip dress",
+    "category": "onepiece",
+    "sub": "Dress",
+    "fit": "regular",
+    "material": "Satin",
+    "formality": 3.4,
+    "min": 18,
+    "max": 38,
+    "vibes": [
+      "romantic",
+      "evening"
+    ]
+  },
+  {
+    "id": "smp-skirt-cream",
+    "draw": "skirt",
+    "hex": "#efe3d3",
+    "title": "Cream pleated skirt",
+    "category": "bottom",
+    "sub": "Skirt",
+    "fit": "regular",
+    "material": "Crepe",
+    "formality": 2.8,
+    "min": 12,
+    "max": 38,
+    "vibes": [
+      "soft",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-flats-pink",
+    "draw": "flats",
+    "hex": "#e8a9ba",
+    "title": "Pink ballet flats",
+    "category": "shoes",
+    "sub": "Flats",
+    "fit": "regular",
+    "material": "Leather",
+    "formality": 2.8,
+    "min": 12,
+    "max": 38,
+    "vibes": [
+      "romantic",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-bag-rose",
+    "draw": "bag",
+    "hex": "#c9587d",
+    "title": "Rose shoulder bag",
+    "category": "accessory",
+    "sub": "Bag",
+    "fit": "regular",
+    "material": "Leather",
+    "formality": 2.9,
+    "min": -10,
+    "max": 42,
+    "vibes": [
+      "romantic",
+      "classic"
+    ]
+  },
+  {
+    "id": "smp-dress-olive",
+    "draw": "dress",
+    "hex": "#575b3d",
+    "title": "Olive slip dress",
+    "category": "onepiece",
+    "sub": "Dress",
+    "fit": "regular",
+    "material": "Viscose",
+    "formality": 3.6,
+    "min": 18,
+    "max": 36,
+    "vibes": [
+      "evening",
+      "minimal"
+    ]
+  }
+]

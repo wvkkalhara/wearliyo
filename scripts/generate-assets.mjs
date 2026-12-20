@@ -1,4 +1,4 @@
-// Draws the starter wardrobe, sandbox catalogue, blank garments and app icons as flat lays.
+// Draws the sandbox catalogue, blank garments and app icons as flat lays.
 // Run with: npm run assets
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
@@ -221,12 +221,9 @@ ${(g.buttons ?? []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="$
 }
 
 const out = (dir) => { mkdirSync(`public/${dir}`, { recursive: true }); return `public/${dir}`; };
-// Starter pieces are cut to their edges, the same as a real cut-out photo.
-const saveCut = async (svg, file) => sharp(await sharp(Buffer.from(svg)).trim({ threshold: 40 }).toBuffer()).webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(file);
 const save = (svg, file, quality = 84) => sharp(Buffer.from(svg)).webp({ quality, alphaQuality: 90, effort: 6 }).toFile(file);
 
 const jobs = [];
-for (const s of data.starter) jobs.push(saveCut(draw(s.draw, s.hex, { pattern: s.pattern, hex2: s.hex2 }), `${out('samples/starter')}/${s.id}.webp`));
 // Shop pictures: the print files laid on drawn garments. The print files are private, so without them the committed pictures stay.
 const BOX = { tee: [0.31, 0.25, 0.38, 0.46], hoodie: [0.335, 0.33, 0.33, 0.28], sweat: [0.32, 0.27, 0.36, 0.45], tote: [0.29, 0.44, 0.42, 0.38] };
 const onGarment = async (s, hex, name) => {
@@ -257,14 +254,4 @@ jobs.push(sharp(Buffer.from(icon(mark('#F4F4F0', '#C8B9A6', 0.84), '#09090B'))).
 jobs.push(sharp(Buffer.from(icon(mark('#F4F4F0', '#C8B9A6', 1), '#09090B'))).resize(48).png().toFile('public/favicon.png'));
 await Promise.all(jobs);
 
-// Social card: a paired outfit on the split pad.
-const piece = async (svg, h) => sharp(Buffer.from(svg)).resize({ height: h }).png().toBuffer();
-const pick = (id) => { const s = data.starter.find((x) => x.id === id); return draw(s.draw, s.hex, { pattern: s.pattern, hex2: s.hex2 }); };
-await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="600" height="630" fill="#1C1C21"/><rect x="600" width="600" height="630" fill="#EAEAE5"/></svg>'))
-  .composite([
-    { input: await piece(pick('smp-coat-camel'), 560), left: 70, top: 35 },
-    { input: await piece(pick('smp-trouser-black'), 560), left: 680, top: 35 },
-  ])
-  .jpeg({ quality: 86 })
-  .toFile('public/og.jpg');
-console.log(`Wrote ${jobs.length + 1} images.`);
+console.log(`Wrote ${jobs.length} images.`);

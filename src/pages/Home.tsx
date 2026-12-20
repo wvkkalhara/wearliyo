@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { brand } from '@/config/brand.config';
 import { guides } from '@/config/guides';
 import { FlatLay, withReels } from '@/components/FlatLay';
@@ -11,7 +12,7 @@ import { Choices, Go, useDesktop, usePage } from '@/components/ui';
 import { OCCASION_NAMES, nextBest, setOccasion, settle, useOutfit } from '@/lib/match';
 import { useApp } from '@/lib/store';
 import { showTemp } from '@/lib/weather';
-import { suitedFirst } from '@/shared/sampleCatalog';
+import { productToMatchable, suitedFirst } from '@/shared/sampleCatalog';
 import { OCCASIONS } from '@/shared/schemas';
 
 const occasions = OCCASIONS.map((value) => ({ value, label: OCCASION_NAMES[value] }));
@@ -22,17 +23,37 @@ export default function Home() {
   const view = useOutfit();
   const unit = useApp((s) => s.prefs.tempUnit);
   const theme = useApp((s) => s.prefs.theme);
-  const own = !view.sample;
+  const own = !view.bare;
+  // Until someone adds clothes, the page shows the label's own designs.
+  const all = useApp((s) => s.products);
+  const wearer = useApp((s) => s.prefs.wearer);
+  const designs = suitedFirst(all, wearer, (p) => p.suits).filter((p) => p.category === 'top');
+  const [at, setAt] = useState(0);
+  const design = designs[at % Math.max(1, designs.length)];
+  const pieces = own ? view.pieces : design ? { top: productToMatchable(design) } : {};
   const heading = own ? `Today’s outfit, for ${showTemp(view.tempC, unit)}${view.wet ? ' and rain' : ''}` : brand.tagline;
   const lead = own ? view.scored?.rationale : brand.description;
 
   const canvas = (
     <div className="relative">
-      <FlatLay pieces={view.pieces} size="photo" live eager backdrop={<ThemeArt theme={theme} />} className={desktop ? 'h-[min(78dvh,46rem)] rounded-lg' : '-mx-4 h-[min(58svh,34rem)]'} />
+      <FlatLay pieces={pieces} size="photo" live eager backdrop={<ThemeArt theme={theme} />} className={desktop ? 'h-[min(78dvh,46rem)] rounded-lg' : '-mx-4 h-[min(58svh,34rem)]'} />
       <PadToggle className="absolute top-2 right-2 !text-(--pad-ink)" />
-      <button type="button" className="btn btn-main absolute right-4 bottom-4 shadow-lg shadow-black/30" onClick={() => withReels(view.state.rank === null ? settle : nextBest)}>
-        {view.state.rank === null ? 'Show best pair' : 'Next best'} <ChevronDown size={18} />
-      </button>
+      {own ? (
+        <button type="button" className="btn btn-main absolute right-4 bottom-4 shadow-lg shadow-black/30" onClick={() => withReels(view.state.rank === null ? settle : nextBest)}>
+          {view.state.rank === null ? 'Show best pair' : 'Next best'} <ChevronDown size={18} />
+        </button>
+      ) : (
+        design && (
+          <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3">
+            <Go to={`/shop/${design.slug}`} className="btn min-w-0 bg-canvas text-ink shadow-lg shadow-black/20">
+              <span className="truncate">{design.title}</span>
+            </Go>
+            <button type="button" className="btn btn-main shrink-0 shadow-lg shadow-black/30" onClick={() => withReels(() => setAt(at + 1))}>
+              Next design
+            </button>
+          </div>
+        )
+      )}
     </div>
   );
   const actions = (
@@ -40,8 +61,8 @@ export default function Home() {
       <Go to={own ? '/match' : '/wardrobe?add=1'} className="btn btn-main">
         {own ? 'Open in Match' : 'Add your clothes'}
       </Go>
-      <Go to={own ? '/wardrobe' : '/match'} className="btn btn-quiet">
-        {own ? 'Your wardrobe' : 'Try it with these pieces'}
+      <Go to={own ? '/wardrobe' : '/shop'} className="btn btn-quiet">
+        {own ? 'Your wardrobe' : `Shop ${brand.name}`}
       </Go>
     </div>
   );
@@ -57,8 +78,8 @@ export default function Home() {
             <ThemeDots className="mt-6" />
             <div className="mt-8 max-w-md space-y-4">
               <WeatherButton />
-              <Choices label="Occasion" value={view.state.occasion} options={occasions} onChange={(o) => withReels(() => setOccasion(o))} />
-              {view.scored && <HarmonyBar list={view.list} harmony={view.scored.harmony} />}
+              {own && <Choices label="Occasion" value={view.state.occasion} options={occasions} onChange={(o) => withReels(() => setOccasion(o))} />}
+              {own && view.scored && <HarmonyBar list={view.list} harmony={view.scored.harmony} />}
             </div>
           </div>
           {canvas}
@@ -71,9 +92,9 @@ export default function Home() {
           {actions}
           <ThemeDots className="mt-5" />
           <div className="mt-6 space-y-4">
-            <Choices label="Occasion" value={view.state.occasion} options={occasions} onChange={(o) => withReels(() => setOccasion(o))} />
+            {own && <Choices label="Occasion" value={view.state.occasion} options={occasions} onChange={(o) => withReels(() => setOccasion(o))} />}
             <WeatherButton />
-            {view.scored && <HarmonyBar list={view.list} harmony={view.scored.harmony} />}
+            {own && view.scored && <HarmonyBar list={view.list} harmony={view.scored.harmony} />}
           </div>
         </section>
       )}
@@ -91,7 +112,7 @@ function Below({ own }: { own: boolean }) {
       {products.length > 0 && (
         <section className="mt-20 lg:mt-28">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <h2 className="title max-w-[18ch]">Original pieces, checked against your closet</h2>
+            <h2 className="title max-w-[18ch]">{own ? 'Original pieces, checked against your closet' : `Designed by ${brand.name}`}</h2>
             <Go to="/shop" className="btn btn-quiet">
               See all
             </Go>
@@ -107,7 +128,7 @@ function Below({ own }: { own: boolean }) {
         <section className="mt-20 grid gap-x-16 gap-y-8 lg:mt-28 lg:grid-cols-[5fr_7fr]">
           <h2 className="title max-w-[14ch]">What happens to your photos</h2>
           <div className="max-w-[60ch] space-y-4 text-muted">
-            <p>The background is removed on your own device. The photo then goes to private storage that only your account can open, and it is never used in the shop.</p>
+            <p>We cut the garment out of its background and work out what it is. The photo then goes to private storage that only your account can open, and it is never used in the shop.</p>
             <p>Matching runs in your browser, so it keeps working on a plane or in a basement changing room. Anything you change offline is saved to your account when you reconnect.</p>
             <p>
               You can delete a piece, or your whole account, whenever you like.{' '}

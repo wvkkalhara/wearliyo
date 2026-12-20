@@ -3,11 +3,13 @@ export interface Env {
   MEDIA_BUCKET: R2Bucket;
   APP_KV: KVNamespace;
   IMAGES?: ImagesBinding;
+  AI?: Ai;
 
   MOCK_MODE: string;
   PAYPAL_ENV: string;
   FIREBASE_PROJECT_ID: string;
   FIREBASE_DATABASE_URL: string;
+  VISION_MODEL: string;
   GEMINI_MODEL: string;
   GEMINI_STYLIST_MODEL: string;
   POD_PROVIDER: string;

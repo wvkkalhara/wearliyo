@@ -1,5 +1,5 @@
 import { getRemover } from './bgRemoval';
-import { applyEdit, canvasOf, loadBitmap, prepare, type Edit } from './imageCompress';
+import { applyEdit, canvasOf, coverage, loadBitmap, prepare, toBlob, type Edit } from './imageCompress';
 import { getDb } from './offlineDb';
 import { ensureAccount } from './session';
 import { draftItem, getState, newId, putItem, refreshPending, setState, type UploadJob } from './store';
@@ -14,31 +14,23 @@ export interface Picked {
 
 const update = (id: string, patch: Partial<UploadJob>) => setState((s) => ({ uploads: s.uploads.map((u) => (u.id === id ? { ...u, ...patch } : u)) }));
 
-/** The cut-out model uses a lot of memory, so photos take turns. Everything else overlaps. */
-let turn: Promise<unknown> = Promise.resolve();
-const inTurn = <T>(work: () => Promise<T>): Promise<T> => {
-  const next = turn.then(work, work);
-  turn = next.catch(() => undefined);
-  return next;
-};
-
 async function processOne(id: string, p: Picked): Promise<void> {
   let canvas = await applyEdit(p.file, p.edit);
   let transparent = false;
   let note: string | undefined;
   if (p.removeBackground) {
     try {
-      await inTurn(async () => {
-        update(id, { stage: 'cutting', progress: 0 });
-        const input = await new Promise<Blob>((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error('encode'))), 'image/png'));
-        const cut = await loadBitmap(await getRemover().remove(input, (f) => update(id, { progress: f })));
-        canvas = canvasOf(cut.width, cut.height);
-        canvas.getContext('2d')!.drawImage(cut, 0, 0);
-        transparent = true;
-      });
+      update(id, { stage: 'cutting', progress: 1 });
+      if (!(await ensureAccount())) throw new Error('no account');
+      const cut = await loadBitmap(await getRemover().remove(await toBlob(canvas, 'image/jpeg', 0.94)));
+      const out = canvasOf(cut.width, cut.height);
+      out.getContext('2d')!.drawImage(cut, 0, 0);
+      if (coverage(out) < 0.02) throw new Error('nothing found');
+      canvas = out;
+      transparent = true;
     } catch (e) {
       console.warn('background removal failed', e);
-      note = 'The background could not be removed, so the original photo was kept.';
+      note = navigator.onLine ? 'The background could not be removed, so the original photo was kept.' : 'You are offline, so the original photo was kept. Add it again later to remove the background.';
     }
   }
   update(id, { stage: 'saving', progress: 1 });

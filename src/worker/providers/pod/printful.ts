@@ -124,7 +124,8 @@ export function printful(env: Env): PodProvider {
         printArea: { widthIn: area?.print_area_width ?? 12, heightIn: area?.print_area_height ?? 16 },
         composition: /(\d{1,3}% [^\n•<.]+)/.exec(p.description)?.[1]?.trim().slice(0, 150) ?? '',
         gsm: Number(/\((\d{2,4}(?:\.\d+)?)\s*g\/m/.exec(p.description)?.[1] ?? 0),
-        variants: variants.map((v) => ({
+        // A size with no price for this print method cannot be made with it.
+        variants: variants.filter((v) => (prices.get(v.id) ?? 0) > 0).map((v) => ({
           externalVariantId: v.id,
           color: v.color ?? 'Default',
           colorHex: /^#[0-9a-f]{6}$/i.test(v.color_code ?? '') ? v.color_code! : '#888888',

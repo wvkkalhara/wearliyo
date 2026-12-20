@@ -8,14 +8,14 @@ import { OCCASION_NAMES, showLook } from '@/lib/match';
 import { logWear, putLook, removeLook, selectCloset, toast, useApp } from '@/lib/store';
 import { showTemp, useWeather } from '@/lib/weather';
 import { slotOf, type Matchable } from '@/shared/matching';
-import { productToMatchable, starterPieces } from '@/shared/sampleCatalog';
+import { productToMatchable } from '@/shared/sampleCatalog';
 import { OCCASIONS, type Lookbook as Look, type Occasion, type Slot } from '@/shared/schemas';
 
 export function usePieces() {
   const closet = useApp(selectCloset);
   const products = useApp((s) => s.products);
   return useMemo(() => {
-    const all = new Map<string, Matchable>([...starterPieces, ...closet, ...products.map(productToMatchable)].map((p) => [p.id, p]));
+    const all = new Map<string, Matchable>([...closet, ...products.map(productToMatchable)].map((p) => [p.id, p]));
     return (look: Look) => {
       const out: Partial<Record<Slot, Matchable>> = {};
       for (const id of [...look.itemIds, ...look.storeProductIds]) {

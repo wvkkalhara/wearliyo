@@ -24,8 +24,8 @@ export const guides: Guide[] = [
     readMinutes: 5,
     published: '2026-11-10',
     updated: '2026-12-12',
-    image: '/samples/starter/smp-coat-camel.webp',
-    imageAlt: 'Camel wool overcoat laid flat, front view',
+    image: '/guides/twill-hoodie.webp',
+    imageAlt: 'Bone hoodie with a woven twill print, front view',
     sections: [
       { heading: 'Start with what you wore last month', body: ['Skip the empty-the-closet exercise. Write down what you wore in the last four weeks. Those pieces already passed the only test that matters, and there are usually fewer than 25 of them.', 'Everything else goes to one side of the rail. You are not throwing it out. You are finding out whether you miss it.'] },
       { heading: 'Count outfits, not pieces', body: ['Four tops and three bottoms make twelve outfits if every top works with every bottom. If half the pairs clash, they make six. Adding a fifth top that only works with one pair of trousers adds one outfit. Adding one that works with all three adds three.', 'This is the number to raise. A smaller closet with more working pairs beats a bigger one with fewer.'] },
@@ -41,8 +41,8 @@ export const guides: Guide[] = [
     readMinutes: 4,
     published: '2026-11-14',
     updated: '2026-12-12',
-    image: '/samples/starter/smp-knit-rust.webp',
-    imageAlt: 'Rust ribbed wool knit laid flat, front view',
+    image: '/guides/frond-crewneck.webp',
+    imageAlt: 'Green crewneck with a pale palm frond print, front view',
     sections: [
       { heading: 'Neutral anchor', body: ['One colour, everything else neutral. A rust knit with black trousers. A blue shirt with stone chinos. It is the easiest approach and it almost never fails, because nothing competes with the colour.', 'Navy, dark denim, olive, tan and charcoal all behave as neutrals in clothes, even though they are technically colours.'] },
       { heading: 'Monochrome', body: ['One colour from top to bottom. It looks deliberate when the textures differ: wool with cotton, denim with jersey. If both pieces are the same fabric and almost the same shade, it looks like a uniform that missed.'] },
@@ -58,8 +58,8 @@ export const guides: Guide[] = [
     readMinutes: 3,
     published: '2026-11-20',
     updated: '2026-12-12',
-    image: '/samples/store/liyo-oruwa-heavyweight-tee-white-front.webp',
-    imageAlt: 'White heavyweight cotton tee with a sailing canoe print, front view',
+    image: '/guides/oruwa-tee.webp',
+    imageAlt: 'Ivory heavyweight tee with a sailing canoe print, front view',
     sections: [
       { heading: 'GSM is weight, not quality', body: ['GSM stands for grams per square metre. It tells you how much a square metre of the fabric weighs. Heavier cloth holds its shape and hides what is underneath. Lighter cloth breathes and drapes. Neither is better.'] },
       { heading: 'Tees', body: ['The same cotton behaves very differently as the weight goes up.'], list: ['120 to 150 gsm: light, slightly sheer in white, good in humid heat', '160 to 190 gsm: the usual everyday weight', '200 to 240 gsm: structured, boxy, opaque, warmer', 'Above 250 gsm: closer to a light sweatshirt'] },
@@ -74,8 +74,8 @@ export const guides: Guide[] = [
     readMinutes: 3,
     published: '2026-11-26',
     updated: '2026-12-12',
-    image: '/samples/starter/smp-tee-white.webp',
-    imageAlt: 'White cotton tee laid flat, front view',
+    image: '/guides/monsoon-tee.webp',
+    imageAlt: 'Black tee with a monsoon rain print, front view',
     sections: [
       { heading: 'Wash cold and inside out', body: ['Friction wears prints more than water does. Turning the garment inside out means the drum rubs the plain side. Thirty degrees or colder is enough for anything that is not actually dirty.'] },
       { heading: 'Skip the dryer', body: ['Heat is what cracks prints and shrinks cotton. Hang the garment or lay it flat. If you have to use a dryer, choose low heat and take it out while it is slightly damp.'] },

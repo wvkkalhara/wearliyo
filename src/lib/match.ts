@@ -19,7 +19,7 @@ interface MatchState {
   spin: number;
   /** 0 is the best pair, 1 the next best. Null once the person changes a piece or shuffles. */
   rank: number | null;
-  /** Pieces ruled out for now that have no laundry setting of their own, such as starter pieces. */
+  /** Pieces ruled out for now that have no laundry setting of their own, such as shop pieces. */
   skipped: string[];
 }
 let m: MatchState = { occasion: 'everyday', picks: {}, locks: [], seed: 1, seen: [], trying: [], spin: 0, rank: 0, skipped: [] };
@@ -89,11 +89,9 @@ export async function notAvailable(piece: Matchable): Promise<() => void> {
     })();
   };
 }
-/** Puts girls' or boys' pieces first, and redoes the starter outfit to suit. */
+/** Puts girls' or boys' pieces first in the shop. */
 export function setWearer(wearer: Suits): void {
   setPrefs({ wearer });
-  if (!getState().items.length) resetMatch();
-  settle();
 }
 export function setOccasion(occasion: Occasion): void {
   set({ occasion, seen: [] });
@@ -164,7 +162,7 @@ export function useOutfit() {
       const product = found && products.find((p) => p.id === found.piece.id);
       if (found && product) pick = { product, reason: found.reason };
     }
-    return { state, pieces, list, bySlot, scored, storePick: pick, tempC, wet, sample: closet[0]?.source === 'sample', closetKey: closet.map((p) => p.id + (p.inLaundry ? '-' : '')).join() };
+    return { state, pieces, list, bySlot, scored, storePick: pick, tempC, wet, bare: closet.length === 0, closetKey: closet.map((p) => p.id + (p.inLaundry ? '-' : '')).join() };
   }, [state, closet, products, mix, tempC, wet]);
 }
 export type OutfitView = ReturnType<typeof useOutfit>;

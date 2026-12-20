@@ -43,14 +43,15 @@ async function api(path, init = {}) {
 }
 const send = (path, method, body) => api(path, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-/** Best match first. Heavier garments are preferred because the prints are large. */
+/** Best match first. Chosen by hand: heavy fabric, full chest print, and the colours the artwork needs. */
 const WANT = {
-  tee: [/1717|comfort colors/i, /heavyweight.*t-?shirt|5000|1801/i, /t-?shirt|tee/i],
-  hoodie: [/m2580|heavy.*hood|cotton heritage.*hood/i, /18500|hoodie|hooded/i],
-  sweat: [/18000|crew ?neck sweat|brushed crewneck/i, /sweatshirt/i],
-  tote: [/ec8000|eco.*tote|canvas tote/i, /tote/i],
+  tee: [/comfort colors 1717/i, /heavyweight t-?shirt/i, /t-?shirt|tee/i],
+  hoodie: [/cotton heritage m2580/i, /18500|hoodie|hooded/i],
+  sweat: [/cotton heritage m2480/i, /18000|crew ?neck sweat/i, /sweatshirt/i],
+  tote: [/ec8000/i, /eco.*tote|canvas tote/i, /tote/i],
 };
-const NOT = /youth|kids|baby|toddler|women|crop|all-over|long sleeve|tank|zip|embroider|infant|tie-dye|dog/i;
+// A pocket tee prints the artwork thumbnail-size on the pocket.
+const NOT = /pocket|youth|kids|baby|toddler|women|crop|all-over|long sleeve|tank|zip|embroider|infant|tie-dye|dog/i;
 function pickBlank(blanks, garment) {
   for (const re of WANT[garment]) {
     const hit = blanks.find((b) => re.test(`${b.brand} ${b.name}`) && !NOT.test(b.name));
@@ -96,7 +97,7 @@ async function run() {
   for (const piece of pieces) {
     const same = before.filter((p) => p.title === piece.title && p.status !== 'archived');
     const isSandbox = (p) => !/^\d+$/.test(p.externalProductId);
-    const finished = same.find((p) => p.status === 'active' && isSandbox(p) === !real);
+    const finished = same.find((p) => p.status === 'active' && isSandbox(p) === !real && p.placement !== 'front_pocket' && !p.mockupUrls.some((u) => u.includes('-pocket.')) && (p.category === 'accessory') === (piece.garment === 'tote'));
     if (finished) {
       console.log(`  ${piece.title}: already there`);
       done.push(finished.id);

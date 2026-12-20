@@ -35,15 +35,20 @@
   // "r2_buckets": [{ "binding": "MEDIA_BUCKET", "bucket_name": "liyo-media" }],
   // Created by the first deploy. On another Cloudflare account, delete the id and a new one is made.
   "kv_namespaces": [{ "binding": "APP_KV", "id": "f521c6015cd145fc8b5a311273d878a8" }],
-  "images": { "binding": "IMAGES" },
+  // Both run on Cloudflare even during local development, so `npm run dev` needs `npx wrangler login` once.
+  // Cuts garments out of their background and resizes photos.
+  "images": { "binding": "IMAGES", "remote": true },
+  // Reads clothing photos and answers style questions. A GEMINI_API_KEY secret takes over if you add one.
+  "ai": { "binding": "AI", "remote": true },
   "triggers": { "crons": ["0 */4 * * *"] },
   "vars": {
     "MOCK_MODE": "true",
     // Your live address, for example "https://wearliyo.your-name.workers.dev". Needed before adding real Printful products.
-    "PUBLIC_ORIGIN": "",
+    "PUBLIC_ORIGIN": "https://wearliyo.wvkkalhara.workers.dev",
     "PAYPAL_ENV": "sandbox",
     "FIREBASE_PROJECT_ID": "liyo-clothes",
     "FIREBASE_DATABASE_URL": "https://liyo-clothes-default-rtdb.firebaseio.com",
+    "VISION_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
     "GEMINI_STYLIST_MODEL": "gemini-3.5-flash-lite",
     "POD_PROVIDER": "printful",

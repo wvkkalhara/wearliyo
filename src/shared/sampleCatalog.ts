@@ -21,43 +21,12 @@ export function suitedFirst<T>(list: readonly T[], wearer: Suits, suits: (x: T) 
   return [...list].sort((a, b) => place(a) - place(b));
 }
 
-export const starterImage = (id: string) => `/samples/starter/${id}.webp`;
 export const slugify = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-
-/** Built-in pieces so a first visit can try matching before uploading anything. */
-export const starterPieces: Matchable[] = data.starter.map((s) => ({
-  ...GarmentTagsSchema.parse({
-    title: s.title,
-    category: s.category,
-    subCategory: s.sub,
-    hexColors: [s.hex, ...('hex2' in s && s.hex2 ? [s.hex2] : [])],
-    primaryColors: [colorName(s.hex)],
-    neutrality: neutralityOf([s.hex]),
-    pattern: ('pattern' in s && s.pattern) || 'solid',
-    fit: s.fit,
-    materialGuess: s.material,
-    formality: s.formality,
-    seasons: seasonsFor(s.min, s.max),
-    tempRangeC: { min: s.min, max: s.max },
-    styleVibes: s.vibes,
-    confidence: 1,
-  }),
-  id: s.id,
-  source: 'sample',
-}));
-
-const starterSuits = new Map(data.starter.map((s) => [s.id, ('suits' in s ? s.suits : 'any') as Suits]));
-const suitsOf = (p: Matchable): Suits => starterSuits.get(p.id) ?? 'any';
-/** Starter clothes for one wearer, theirs first. */
-export const startersFor = (wearer: Suits): Matchable[] =>
-  suitedFirst(starterPieces, wearer, suitsOf)
-    .filter((p) => wearer === 'any' || suitsOf(p) === 'any' || suitsOf(p) === wearer)
-    .map((p) => (wearer !== 'any' && suitsOf(p) === wearer ? { ...p, favoured: true } : p));
 
 export const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
 const CHEST = [104, 112, 120, 128, 136];
