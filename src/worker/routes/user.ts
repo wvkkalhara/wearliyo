@@ -44,10 +44,10 @@ async function tagOrGuess(env: Env, bytes: Uint8Array, type: NonNullable<ReturnT
   }
 }
 
-/** Cuts the garment out with BiRefNet, which Cloudflare hosts. Nothing is stored here. */
+/** Cuts the garment out with BiRefNet, which Cloudflare hosts. Nothing is stored here, so it works before sign-in too. */
 userRoutes.post('/wardrobe/cutout', async (c) => {
-  const user = await requireUser(c);
-  await rateLimit(c, 'cutout', 60, 86400, user.uid);
+  if (c.req.header('Sec-Fetch-Site') !== 'same-origin') throw new HttpError(403, 'wrong_origin', 'Add photos from the app itself.');
+  await rateLimit(c, 'cutout', 60, 86400);
   if (Number(c.req.header('Content-Length') ?? 0) > MAX_PHOTO) throw new HttpError(413, 'too_large', 'Photos can be up to 5 MB.');
   const bytes = new Uint8Array(await c.req.arrayBuffer());
   if (bytes.byteLength > MAX_PHOTO) throw new HttpError(413, 'too_large', 'Photos can be up to 5 MB.');

@@ -21,7 +21,6 @@ async function processOne(id: string, p: Picked): Promise<void> {
   if (p.removeBackground) {
     try {
       update(id, { stage: 'cutting', progress: 1 });
-      if (!(await ensureAccount())) throw new Error('no account');
       const cut = await loadBitmap(await getRemover().remove(await toBlob(canvas, 'image/jpeg', 0.94)));
       const out = canvasOf(cut.width, cut.height);
       out.getContext('2d')!.drawImage(cut, 0, 0);

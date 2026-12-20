@@ -44,7 +44,7 @@
   "vars": {
     "MOCK_MODE": "true",
     // Your live address, for example "https://wearliyo.your-name.workers.dev". Needed before adding real Printful products.
-    "PUBLIC_ORIGIN": "https://wearliyo.wvkkalhara.workers.dev",
+    "PUBLIC_ORIGIN": "https://liyo.englishgenius.lk",
     "PAYPAL_ENV": "sandbox",
     "FIREBASE_PROJECT_ID": "liyo-clothes",
     "FIREBASE_DATABASE_URL": "https://liyo-clothes-default-rtdb.firebaseio.com",
