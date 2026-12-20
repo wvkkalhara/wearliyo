@@ -30,7 +30,9 @@ export async function productBySlug(env: Env, slug: string): Promise<Product | n
   const store = getStore(env);
   const id = await store.get<string>(`productSlugs/${slug}`);
   const product = id ? parseProduct(await store.get(`products/${id}`)) : null;
-  return product?.status === 'active' ? product : null;
+  if (product?.status === 'active') return product;
+  // The address can point at a retired version, so check what is on sale before saying it is gone.
+  return (await activeProducts(env)).find((p) => p.slug === slug) ?? null;
 }
 
 export async function priceLines(env: Env, lines: CartLine[]): Promise<{ items: Order['items']; subtotalUsd: number }> {

@@ -182,7 +182,8 @@ adminRoutes.patch('/products/:productId', async (c) => {
   if (next.status === 'active' && prev.status !== 'active') next.publishedAt = prev.publishedAt || Date.now();
   const saved = ProductSchema.parse(next);
   await getStore(c.env).set(`products/${saved.id}`, saved);
-  await getStore(c.env).set(`productSlugs/${saved.slug}`, saved.id);
+  // Only a piece on sale may hold the address. Archiving an old version must not take it back from the new one.
+  if (saved.status === 'active') await getStore(c.env).set(`productSlugs/${saved.slug}`, saved.id);
   // Retires every cached catalogue page, feed, sitemap and llms.txt at once.
   await bumpCatalog(c.env);
   return c.json({ product: saved });
