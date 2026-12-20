@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
+  // Builds the site first if it has not been built, for example when Cloudflare deploys from GitHub.
+  "build": { "command": "node scripts/ensure-build.mjs" },
   "observability": { "enabled": true },
   "assets": {
     "directory": "./dist/",

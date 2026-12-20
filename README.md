@@ -40,7 +40,7 @@ npx wrangler secret put ASSET_HMAC_SECRET
 node -e "console.log(crypto.randomBytes(32).toString('hex'))"
 ```
 
-**From GitHub instead:** in Cloudflare choose Workers & Pages, Create, Import a repository. Build command `npm run build`, deploy command `npx wrangler deploy`.
+**From GitHub instead:** in Cloudflare choose Workers & Pages, Create, Import a repository. Leave the build command empty and use `npx wrangler deploy` as the deploy command. The site is built as part of it.
 
 ### Sign-in
 
