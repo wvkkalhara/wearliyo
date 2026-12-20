@@ -22,9 +22,9 @@ npx wrangler login
 npm run deploy
 ```
 
-The first deploy creates the key-value storage by itself and prints your address, such as `https://liyo.your-name.workers.dev`. The eleven designs are in the shop from the first visit.
+The first deploy creates the key-value storage by itself and prints your address, such as `https://wearliyo.your-name.workers.dev`. The eleven designs are in the shop from the first visit.
 
-Then set two secrets. Each command asks for the value, so it never lands in your history or in this repository.
+Then set two secrets. Each command asks for the value, so it never lands in your history or in this repository. The sandbox works without the second one; live mode needs it.
 
 ```powershell
 npx wrangler secret put ADMIN_EMAILS
@@ -96,8 +96,7 @@ npm run typecheck
 
 1. Put your key on the `PRINTFUL_API_KEY=` line of `.dev.vars`. That file is never committed.
 2. Set `PUBLIC_ORIGIN` in `wrangler.jsonc` to your live address and deploy. Printful collects the artwork from there.
-3. Use the same `ASSET_HMAC_SECRET` in `.dev.vars` and on the Worker.
-4. Run:
+3. Run:
 
 ```powershell
 npm run products

@@ -39,15 +39,22 @@ export async function hmacSha256(key: string | Uint8Array<ArrayBuffer>, data: st
   return new Uint8Array(await crypto.subtle.sign('HMAC', k, typeof data === 'string' ? enc.encode(data) : data));
 }
 
+const SANDBOX_SECRET = 'sandbox-asset-secret';
+/** Signs private links. A sandbox makes its own random value once and keeps it in KV, so the product importer and the site always agree. */
 export async function assetSecret(env: Env): Promise<string> {
+  if (isMock(env)) {
+    const saved = await env.APP_KV.get(SANDBOX_SECRET);
+    if (saved) return saved;
+    const made = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    await env.APP_KV.put(SANDBOX_SECRET, made);
+    return made;
+  }
   if (env.ASSET_HMAC_SECRET) return env.ASSET_HMAC_SECRET;
-  if (!isMock(env)) throw new HttpError(503, 'missing_secret', 'The server is missing configuration: ASSET_HMAC_SECRET.', { missing: ['ASSET_HMAC_SECRET'] });
-  // A sandbox makes its own random value once, so nothing in this code can be used to sign a link.
-  const saved = await env.APP_KV.get('sandbox-asset-secret');
-  if (saved) return saved;
-  const made = toHex(crypto.getRandomValues(new Uint8Array(32)));
-  await env.APP_KV.put('sandbox-asset-secret', made);
-  return made;
+  throw new HttpError(503, 'missing_secret', 'The server is missing configuration: ASSET_HMAC_SECRET.', { missing: ['ASSET_HMAC_SECRET'] });
+}
+/** Values a design link may be signed with. The importer runs in sandbox mode even after the site has gone live. */
+export async function designSecrets(env: Env): Promise<string[]> {
+  return [env.ASSET_HMAC_SECRET, await env.APP_KV.get(SANDBOX_SECRET)].filter((v): v is string => Boolean(v));
 }
 
 /** Short-lived link that lets the print partner fetch one private design file. */

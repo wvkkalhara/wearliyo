@@ -3,7 +3,7 @@ import { brand } from '../../config/brand.config';
 import { toPublicProduct } from '../../shared/sampleCatalog';
 import { CheckoutCaptureRequest, CheckoutCreateRequest, IdSchema, ShippingQuoteRequest } from '../../shared/schemas';
 import { optionalUser, requireUser, type AppContext } from '../auth';
-import { assetSecret, verifyDesignSig } from '../crypto';
+import { designSecrets, verifyDesignSig } from '../crypto';
 import { HttpError, isLocalSandbox, isMock } from '../env';
 import { edgeCached, rateLimit, readJson } from '../http';
 import { getStore } from '../rtdb';
@@ -117,7 +117,8 @@ publicRoutes.get('/orders/:orderId', async (c) => {
 /** The only way a print file leaves storage: a signed link that expires after 15 minutes. */
 publicRoutes.get('/internal/design-asset/:designId', async (c) => {
   const id = c.req.param('designId');
-  if (!IdSchema.safeParse(id).success || !(await verifyDesignSig(await assetSecret(c.env), id, c.req.query('exp') ?? '', c.req.query('sig') ?? ''))) {
+  const checks = IdSchema.safeParse(id).success ? (await designSecrets(c.env)).map((secret) => verifyDesignSig(secret, id, c.req.query('exp') ?? '', c.req.query('sig') ?? '')) : [];
+  if (!(await Promise.all(checks)).includes(true)) {
     throw new HttpError(403, 'bad_signature', 'This link is invalid or has expired.');
   }
   const file = await c.env.MEDIA_BUCKET.get(`designs/${id}/master.png`);

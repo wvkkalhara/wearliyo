@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "liyo",
+  "name": "wearliyo",
   "main": "./src/worker/index.ts",
   "compatibility_date": "2026-12-20",
   "compatibility_flags": ["nodejs_compat"],
@@ -33,13 +33,13 @@
   },
   // Images are kept in KV until R2 is turned on in the Cloudflare dashboard. After that, remove the slashes on the next line.
   // "r2_buckets": [{ "binding": "MEDIA_BUCKET", "bucket_name": "liyo-media" }],
-  // No id needed: the first deploy creates this storage for you.
-  "kv_namespaces": [{ "binding": "APP_KV" }],
+  // Created by the first deploy. On another Cloudflare account, delete the id and a new one is made.
+  "kv_namespaces": [{ "binding": "APP_KV", "id": "f521c6015cd145fc8b5a311273d878a8" }],
   "images": { "binding": "IMAGES" },
   "triggers": { "crons": ["0 */4 * * *"] },
   "vars": {
     "MOCK_MODE": "true",
-    // Your live address, for example "https://liyo.your-name.workers.dev". Needed before adding real Printful products.
+    // Your live address, for example "https://wearliyo.your-name.workers.dev". Needed before adding real Printful products.
     "PUBLIC_ORIGIN": "",
     "PAYPAL_ENV": "sandbox",
     "FIREBASE_PROJECT_ID": "liyo-clothes",
