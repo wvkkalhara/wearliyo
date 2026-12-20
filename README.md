@@ -168,7 +168,9 @@ Add `https://wearliyo.com` in Google Search Console and submit `/sitemap.xml`. I
 
 ## Colour themes
 
-People pick one of seven: Night, Ribbon, Hibiscus, Cloud, Moon, Leaf and Sun. Each has its own palette, moving artwork and corner shape. Colours are in `src/config/themes.ts` and the artwork is in `src/components/ThemeArt.tsx`. Movement stops for anyone who asks their device for less motion.
+The first visit asks who the wardrobe is for, offers all seven colours, then shows sign-in. A girl starts on pink and a boy on blue, and anyone can choose any colour. The answer also puts girls' or boys' pieces first in the shop and starter clothes; nothing is hidden. Change it under Account, and set it for a product in `/admin` under "Show first for". Shop, guide and legal links open without the question.
+
+The colours are Night, Unicorn, Hibiscus, Cloud, Moon, Leaf and Sun. Each has its own palette, moving artwork and corner shape. Colours are in `src/config/themes.ts` and the artwork is in `src/components/ThemeArt.tsx`. Movement stops for anyone who asks their device for less motion.
 
 ## What is where
 

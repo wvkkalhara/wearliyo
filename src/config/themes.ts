@@ -37,10 +37,10 @@ export const themes: Record<ThemeId, Theme> = {
     art: ['#2f4f9b', '#6f9bd1', '#f2cf63', '#20306b'],
   },
   ribbon: {
-    id: 'ribbon', name: 'Ribbon', note: 'Pink satin, tied in a bow',
+    id: 'ribbon', name: 'Unicorn', note: 'Pink satin and a gold horn',
     canvas: '#fff0f4', surface: '#fffafb', raise: '#ffffff', line: 'rgba(120,20,62,0.14)', ink: '#3a0f24', muted: '#87506a', accent: '#b81f5a', main: '#b81f5a', onMain: '#ffffff',
     padLight: '#fbd7e2', padDark: '#561a37', round: ['0.9rem', '1.2rem', '1.6rem', '9rem'],
-    art: ['#f29ab7', '#e0658f', '#ffc3d4', '#c93d70'],
+    art: ['#f58fb4', '#cfaef0', '#ffc6d8', '#e2a93b'],
   },
   hibiscus: {
     id: 'hibiscus', name: 'Hibiscus', note: 'Coral petals in stained glass',

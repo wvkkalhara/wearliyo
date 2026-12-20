@@ -19,6 +19,10 @@ const Id = IdSchema;
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 /** One tag schema for closet pieces and store garments, so both can be matched together. */
+/** Who a piece is aimed at. It only changes the order things are shown in, and nothing is hidden. */
+export const SuitsSchema = z.enum(['any', 'girl', 'boy']);
+export type Suits = z.infer<typeof SuitsSchema>;
+
 export const GarmentTagsSchema = z.object({
   title: z.string().trim().min(1).max(80),
   category: CategorySchema,
@@ -90,6 +94,7 @@ export const PreferencesSchema = z.object({
   currency: z.enum(['USD', 'EUR', 'GBP', 'AUD', 'CAD', 'LKR']).default('USD'),
   theme: z.enum(['night', 'ribbon', 'hibiscus', 'cloud', 'moon', 'leaf', 'sun']).catch('night'),
   padTheme: z.enum(['slate', 'alabaster']).default('slate'),
+  wearer: SuitsSchema.catch('any'),
   mixStoreInMatches: z.boolean().default(false),
   analyticsConsent: z.enum(['unset', 'granted', 'denied']).default('unset'),
   haptics: z.boolean().default(true),
@@ -132,6 +137,7 @@ export const ProductSchema = z.object({
   mockupAlts: z.array(z.string().max(240)).default([]),
   /** Transparent image for outfit canvases, when one exists. */
   cutoutUrl: z.string().max(500).default(''),
+  suits: SuitsSchema.default('any'),
   tags: GarmentTagsSchema,
   fabricSpec: z.object({
     composition: z.string().max(160).default(''),

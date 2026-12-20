@@ -150,8 +150,8 @@ function EditProduct({ product, onSaved }: { product: Product; onSaved: () => vo
   const save = async () => {
     setBusy(true);
     try {
-      const { title, shortSummary, description, priceUsd, seoTitle, seoDescription, faqs } = p;
-      await api.admin.patch(p.id, { title, shortSummary, description, priceUsd, seoTitle, seoDescription, faqs });
+      const { title, shortSummary, description, priceUsd, suits, seoTitle, seoDescription, faqs } = p;
+      await api.admin.patch(p.id, { title, shortSummary, description, priceUsd, suits, seoTitle, seoDescription, faqs });
       toast('Saved. The shop is up to date.');
       onSaved();
     } catch (e) {
@@ -172,6 +172,13 @@ function EditProduct({ product, onSaved }: { product: Product; onSaved: () => vo
       </Field>
       <Field label="Price (USD)" hint={`Lowest profit on any size: ${usd(worst.profit)}, ${worst.percent}%, after a typical PayPal fee.`}>
         <input className="field" type="number" inputMode="decimal" min={5} step="0.5" value={p.priceUsd} onChange={(e) => set({ priceUsd: Number(e.target.value) })} />
+      </Field>
+      <Field label="Show first for" hint="Everyone can still see it.">
+        <select className="field" value={p.suits} onChange={(e) => set({ suits: e.target.value as Product['suits'] })}>
+          <option value="any">Everyone</option>
+          <option value="girl">Girls</option>
+          <option value="boy">Boys</option>
+        </select>
       </Field>
       <Field label="One-line summary">
         <textarea className="field" maxLength={240} value={p.shortSummary} onChange={(e) => set({ shortSummary: e.target.value })} />

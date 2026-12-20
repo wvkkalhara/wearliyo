@@ -1,6 +1,6 @@
 import { colorName, neutralityOf } from './colorHarmony';
 import type { Matchable } from './matching';
-import { GarmentTagsSchema, ProductSchema, type Product, type PublicProduct, type Variant } from './schemas';
+import { GarmentTagsSchema, ProductSchema, type Product, type PublicProduct, type Suits, type Variant } from './schemas';
 import data from './samples.json';
 
 type Season = 'spring' | 'summer' | 'autumn' | 'winter';
@@ -12,6 +12,13 @@ export function seasonsFor(min: number, max: number): Season[] {
     ['autumn', 8, 19],
   ];
   return ranges.filter(([, lo, hi]) => min < hi - 2 && max > lo + 2).map(([s]) => s);
+}
+
+/** The wearer's own kind first, then pieces for anyone, then the rest. Order inside each group is kept. */
+export function suitedFirst<T>(list: readonly T[], wearer: Suits, suits: (x: T) => Suits): T[] {
+  if (wearer === 'any') return [...list];
+  const place = (x: T) => (suits(x) === wearer ? 0 : suits(x) === 'any' ? 1 : 2);
+  return [...list].sort((a, b) => place(a) - place(b));
 }
 
 export const starterImage = (id: string) => `/samples/starter/${id}.webp`;
@@ -43,6 +50,14 @@ export const starterPieces: Matchable[] = data.starter.map((s) => ({
   id: s.id,
   source: 'sample',
 }));
+
+const starterSuits = new Map(data.starter.map((s) => [s.id, ('suits' in s ? s.suits : 'any') as Suits]));
+const suitsOf = (p: Matchable): Suits => starterSuits.get(p.id) ?? 'any';
+/** Starter clothes for one wearer, theirs first. */
+export const startersFor = (wearer: Suits): Matchable[] =>
+  suitedFirst(starterPieces, wearer, suitsOf)
+    .filter((p) => wearer === 'any' || suitsOf(p) === 'any' || suitsOf(p) === wearer)
+    .map((p) => (wearer !== 'any' && suitsOf(p) === wearer ? { ...p, favoured: true } : p));
 
 export const SIZES = ['S', 'M', 'L', 'XL', '2XL'];
 const CHEST = [104, 112, 120, 128, 136];
@@ -85,6 +100,7 @@ export function sampleProducts(): Product[] {
       mockupUrls: s.colors.map(([color]) => `/samples/store/liyo-${base}-${slugify(color!)}-front.webp`),
       mockupAlts: s.colors.map(([color]) => `${s.title} in ${color!.toLowerCase()} ${s.material.toLowerCase()}, ${s.fit} fit, front view`),
       cutoutUrl: `/samples/store/liyo-${base}-${slugify(s.colors[0]![0]!)}-cutout.webp`,
+      suits: s.suits,
       tags: {
         title: s.title,
         category: s.category,

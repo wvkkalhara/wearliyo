@@ -14,6 +14,7 @@
           "currency": { ".validate": "newData.isString() && newData.val().matches(/^(USD|EUR|GBP|AUD|CAD|LKR)$/)" },
           "theme": { ".validate": "newData.isString() && newData.val().matches(/^(night|ribbon|hibiscus|cloud|moon|leaf|sun)$/)" },
           "padTheme": { ".validate": "newData.val() === 'slate' || newData.val() === 'alabaster'" },
+          "wearer": { ".validate": "newData.isString() && newData.val().matches(/^(any|girl|boy)$/)" },
           "mixStoreInMatches": { ".validate": "newData.isBoolean()" },
           "analyticsConsent": { ".validate": "newData.isString() && newData.val().matches(/^(unset|granted|denied)$/)" },
           "haptics": { ".validate": "newData.isBoolean()" },

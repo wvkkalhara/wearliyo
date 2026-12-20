@@ -1,3 +1,4 @@
+import { Unicorn } from './Unicorn';
 import { X } from 'lucide-react';
 import { useEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -145,8 +146,14 @@ export function Switch({ checked, onChange, label, hint }: { checked: boolean; o
 }
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+  const pink = useApp((s) => s.prefs.theme === 'ribbon');
   return (
     <div className="mx-auto max-w-md px-4 py-16 text-center">
+      {pink && (
+        <svg aria-hidden viewBox="50 -90 640 880" className="mx-auto mb-5 h-44 [mask-image:linear-gradient(#000_70%,transparent)]">
+          <Unicorn />
+        </svg>
+      )}
       <h2 className="font-display text-2xl">{title}</h2>
       {children && <div className="mt-2 text-muted">{children}</div>}
       {action && <div className="mt-6 flex flex-wrap justify-center gap-2">{action}</div>}

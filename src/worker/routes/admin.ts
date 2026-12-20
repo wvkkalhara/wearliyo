@@ -156,6 +156,7 @@ const PatchBody = z
     shortSummary: z.string().max(240),
     description: z.string().max(4000),
     status: ProductSchema.shape.status,
+    suits: ProductSchema.shape.suits.unwrap(),
     priceUsd: z.number().min(5).max(1000),
     seoTitle: z.string().max(80),
     seoDescription: z.string().max(200),

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { starterPieces } from '@/shared/sampleCatalog';
+import { starterPieces, startersFor } from '@/shared/sampleCatalog';
 import { colorName, neutralityOf } from '@/shared/colorHarmony';
 import { guessFromName } from '@/shared/guessTags';
 import { seasonsFor } from '@/shared/sampleCatalog';
@@ -277,11 +277,13 @@ export function setPrefs(patch: Partial<Preferences>): void {
 
 /** The person's own pieces, or the starter capsule until they add one. */
 let closetFor: WardrobeItem[] | null = null;
+let closetWearer: Preferences['wearer'] = 'any';
 let closetValue: Matchable[] = starterPieces;
 export function selectCloset(s: AppState): Matchable[] {
-  if (s.items !== closetFor) {
+  if (s.items !== closetFor || s.prefs.wearer !== closetWearer) {
     closetFor = s.items;
-    closetValue = s.items.length ? s.items.map((i) => ({ ...i, source: 'closet' as const })) : starterPieces;
+    closetWearer = s.prefs.wearer;
+    closetValue = s.items.length ? s.items.map((i) => ({ ...i, source: 'closet' as const })) : startersFor(closetWearer);
   }
   return closetValue;
 }
@@ -314,7 +316,7 @@ export async function wipeDevice(): Promise<void> {
   if ('caches' in window) for (const name of await caches.keys()) if (name.includes('private') || name.includes('user')) await caches.delete(name);
   for (const url of urls.values()) URL.revokeObjectURL(url);
   urls.clear();
-  setState({ items: [], looks: [], packs: [], uploads: [], pending: 0, session: null, prefs: PreferencesSchema.parse({ theme: state.prefs.theme, padTheme: state.prefs.padTheme }) });
+  setState({ items: [], looks: [], packs: [], uploads: [], pending: 0, session: null, prefs: PreferencesSchema.parse({ theme: state.prefs.theme, padTheme: state.prefs.padTheme, wearer: state.prefs.wearer }) });
 }
 
 // ---- Photos. Thumbnails live on the device, so the grid draws without a network or a spinner.

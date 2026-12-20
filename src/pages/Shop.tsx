@@ -7,10 +7,10 @@ import { Choices, Empty, IconButton, Loading, Sheet, useDesktop, usePage } from 
 import { selectCloset, setPrefs, useApp } from '@/lib/store';
 import { brand, type DisplayCurrency } from '@/config/brand.config';
 import { completeTheLook } from '@/shared/matching';
-import { productToMatchable } from '@/shared/sampleCatalog';
+import { productToMatchable, suitedFirst } from '@/shared/sampleCatalog';
 import { CATEGORIES, type Category, type PublicProduct } from '@/shared/schemas';
 
-type Sort = 'new' | 'low' | 'high' | 'closet';
+type Sort = 'you' | 'new' | 'low' | 'high' | 'closet';
 const SORTS: { value: Sort; label: string }[] = [
   { value: 'new', label: 'Newest' },
   { value: 'closet', label: 'Suits my closet' },
@@ -27,7 +27,11 @@ export default function Shop() {
   const currency = useApp((s) => s.prefs.currency);
   const [category, setCategory] = useState<Category | 'all'>('all');
   const [color, setColor] = useState('all');
-  const [sort, setSort] = useState<Sort>('new');
+  const wearer = useApp((s) => s.prefs.wearer);
+  const [chosen, setSort] = useState<Sort | null>(null);
+  const usual: Sort = wearer === 'any' ? 'new' : 'you';
+  const sort = chosen ?? usual;
+  const sorts = wearer === 'any' ? SORTS : [{ value: 'you' as const, label: wearer === 'girl' ? 'Girls’ picks first' : 'Boys’ picks first' }, ...SORTS];
   const [more, setMore] = useState(false);
 
   const colors = useMemo(() => [...new Map(products.flatMap(colorsOf).map((c) => [c.name, c.hex]))], [products]);
@@ -39,8 +43,9 @@ export default function Shop() {
       const fit = new Map(list.map((p) => [p.id, completeTheLook(productToMatchable(p), closet, { occasion: 'everyday', tempC: (p.tags.tempRangeC.min + p.tags.tempRangeC.max) / 2 }, 1)[0]?.score ?? 0]));
       return list.sort((a, b) => fit.get(b.id)! - fit.get(a.id)!);
     }
-    return list.sort((a, b) => b.publishedAt - a.publishedAt);
-  }, [products, category, color, sort, closet]);
+    list.sort((a, b) => b.publishedAt - a.publishedAt);
+    return sort === 'you' ? suitedFirst(list, wearer, (p) => p.suits) : list;
+  }, [products, category, color, sort, closet, wearer]);
 
   const categories = [{ value: 'all' as const, label: 'All' }, ...CATEGORIES.filter((c) => products.some((p) => p.category === c)).map((value) => ({ value, label: CATEGORY_NAMES[value] }))];
   const swatches = (
@@ -82,7 +87,7 @@ export default function Shop() {
         <div className="mb-3 flex items-center gap-1">
           <h1 className="title flex-1">Shop</h1>
           <PadToggle />
-          <IconButton label="Filter and sort" onClick={() => setMore(true)} className={color !== 'all' || sort !== 'new' ? '!text-accent' : ''}>
+          <IconButton label="Filter and sort" onClick={() => setMore(true)} className={color !== 'all' || sort !== usual ? '!text-accent' : ''}>
             <SlidersHorizontal size={19} />
           </IconButton>
         </div>
@@ -92,7 +97,7 @@ export default function Shop() {
         {grid}
         <Sheet open={more} onClose={() => setMore(false)} title="Filter and sort">
           <div className="space-y-6">
-            <Choices wrap label="Sort" value={sort} options={SORTS} onChange={setSort} />
+            <Choices wrap label="Sort" value={sort} options={sorts} onChange={setSort} />
             {swatches}
             {currencySelect}
           </div>
@@ -118,7 +123,7 @@ export default function Shop() {
       <div className="min-w-0">
         <div className="mb-6 flex items-center justify-end gap-3">
           <select className="field !w-52" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-            {SORTS.map((o) => (
+            {sorts.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}
               </option>

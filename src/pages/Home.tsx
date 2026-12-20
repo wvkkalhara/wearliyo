@@ -11,6 +11,7 @@ import { Choices, Go, useDesktop, usePage } from '@/components/ui';
 import { OCCASION_NAMES, nextBest, setOccasion, settle, useOutfit } from '@/lib/match';
 import { useApp } from '@/lib/store';
 import { showTemp } from '@/lib/weather';
+import { suitedFirst } from '@/shared/sampleCatalog';
 import { OCCASIONS } from '@/shared/schemas';
 
 const occasions = OCCASIONS.map((value) => ({ value, label: OCCASION_NAMES[value] }));
@@ -82,7 +83,9 @@ export default function Home() {
 }
 
 function Below({ own }: { own: boolean }) {
-  const products = useApp((s) => s.products);
+  const all = useApp((s) => s.products);
+  const wearer = useApp((s) => s.prefs.wearer);
+  const products = suitedFirst(all, wearer, (p) => p.suits);
   return (
     <>
       {products.length > 0 && (

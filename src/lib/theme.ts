@@ -15,13 +15,14 @@ export function paintTheme(id: ThemeId): void {
   }
 }
 
-/** Changes the theme. The new colour spreads out from where the person tapped. */
-export function chooseTheme(id: ThemeId, from?: { clientX: number; clientY: number; currentTarget: Element }): void {
-  if (getState().prefs.theme === id) return;
+/** Changes the theme. The new colour spreads out from where the person tapped. `also` runs in the same change. */
+export function chooseTheme(id: ThemeId, from?: { clientX: number; clientY: number; currentTarget: Element }, also?: () => void): void {
+  if (getState().prefs.theme === id) return also?.();
   buzz('lock');
   const change = () => {
     setPrefs({ theme: id, padTheme: themes[id].dark ? 'slate' : 'alabaster' });
     paintTheme(id);
+    also?.();
   };
   if (!document.startViewTransition || calm()) return change();
   const root = document.documentElement;

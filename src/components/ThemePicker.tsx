@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import { themeList } from '@/config/themes';
+import { themeList, themes, type ThemeId } from '@/config/themes';
 import { useApp } from '@/lib/store';
 import { chooseTheme } from '@/lib/theme';
 import { Sheet } from './ui';
@@ -24,11 +24,11 @@ export function ThemeDots({ className = '' }: { className?: string }) {
 }
 
 /** Every theme as a small window onto its own artwork. Only the chosen one moves. */
-function ThemeCards() {
+export function ThemeCards({ order, className = 'grid-cols-2' }: { order?: readonly ThemeId[]; className?: string }) {
   const current = useApp((s) => s.prefs.theme);
   return (
-    <div role="group" aria-label="Site colour" className="grid grid-cols-2 gap-3" style={{ '--ring': 'var(--ink)', '--gap': 'var(--surface)' } as CSSProperties}>
-      {themeList.map((t) => (
+    <div role="group" aria-label="Site colour" className={`grid gap-3 ${className}`} style={{ '--ring': 'var(--ink)', '--gap': 'var(--surface)' } as CSSProperties}>
+      {(order ? order.map((id) => ({ ...themes[id], id })) : themeList).map((t) => (
         <button
           key={t.id}
           type="button"
@@ -36,9 +36,9 @@ function ThemeCards() {
           data-pad={t.dark ? 'slate' : 'alabaster'}
           aria-pressed={t.id === current}
           onClick={(e) => chooseTheme(t.id, e)}
-          className="pad relative block h-38 overflow-hidden rounded-xl text-left outline-offset-2 transition-transform duration-150 first:col-span-2 active:scale-[0.98] aria-pressed:outline-2 aria-pressed:outline-(--ring)"
+          className="pad relative block h-38 overflow-hidden first:h-48 rounded-xl text-left outline-offset-2 transition-transform duration-150 first:col-span-2 active:scale-[0.98] aria-pressed:outline-2 aria-pressed:outline-(--ring)"
         >
-          <ThemeArt theme={t.id} still={t.id !== current} />
+          <ThemeArt theme={t.id} hero still={t.id !== current} className={t.id === 'ribbon' ? 'h-[calc(100%-3.5rem)]!' : ''} />
           <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-surface px-3 py-2 text-ink">
             <span className="min-w-0 flex-1">
               <span className="block font-medium">{t.name}</span>

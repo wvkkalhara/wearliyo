@@ -1,9 +1,9 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { matchOutfits, scoreOutfit, slotOf, suggestStorePiece, type Matchable, type Outfit } from '@/shared/matching';
 import { productToMatchable } from '@/shared/sampleCatalog';
-import { SLOTS, type Lookbook, type Occasion, type Slot } from '@/shared/schemas';
+import { SLOTS, type Lookbook, type Occasion, type Slot, type Suits } from '@/shared/schemas';
 import { buzz } from './haptics';
-import { getState, newId, putItem, putLook, selectCloset, useApp } from './store';
+import { getState, newId, putItem, putLook, selectCloset, setPrefs, useApp } from './store';
 import { currentTemp, isWet, useWeather } from './weather';
 
 interface MatchState {
@@ -88,6 +88,12 @@ export async function notAvailable(piece: Matchable): Promise<() => void> {
       settle();
     })();
   };
+}
+/** Puts girls' or boys' pieces first, and redoes the starter outfit to suit. */
+export function setWearer(wearer: Suits): void {
+  setPrefs({ wearer });
+  if (!getState().items.length) resetMatch();
+  settle();
 }
 export function setOccasion(occasion: Occasion): void {
   set({ occasion, seen: [] });

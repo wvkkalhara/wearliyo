@@ -134,6 +134,7 @@ async function run() {
       description: piece.description,
       seoTitle: piece.seoTitle,
       seoDescription: piece.seoDescription,
+      suits: piece.suits ?? 'any',
       status: 'active',
     });
     if (live) await send(`/admin/products/${live.id}`, 'PATCH', { status: 'archived' }).then(() => send(`/admin/products/${product.id}`, 'PATCH', { status: 'active' }));

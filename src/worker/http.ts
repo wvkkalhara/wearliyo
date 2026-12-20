@@ -104,7 +104,9 @@ export async function cachedJson<T>(env: Env, key: string, ttlSec: number, load:
   return fresh;
 }
 
-export const catalogVersion = async (env: Env): Promise<string> => (await env.APP_KV.get('catalog-version')) ?? '1';
+/** Raise this when product fields change, so a deploy never serves the old shape from cache. */
+const CATALOG_SHAPE = 2;
+export const catalogVersion = async (env: Env): Promise<string> => `${CATALOG_SHAPE}.${(await env.APP_KV.get('catalog-version')) ?? '1'}`;
 export const bumpCatalog = (env: Env): Promise<void> => env.APP_KV.put('catalog-version', String(Date.now()));
 
 /** Edge cache for public catalogue responses. Publishing a product changes the version, which retires every old entry. */

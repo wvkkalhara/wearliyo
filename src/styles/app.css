@@ -382,10 +382,12 @@ dialog.sheet[open] {
   .art-breathe { animation: art-breathe ease-in-out infinite alternate; }
   .art-twinkle { animation: art-twinkle ease-in-out infinite alternate; }
   .art-drift { animation: art-drift ease-in-out infinite alternate; }
+  .art-horn { animation: art-horn 4s ease-in-out infinite alternate; }
   .art-tide { animation: art-tide ease-in-out infinite alternate; }
   .art-bloom { animation: art-bloom 1100ms var(--ease-out) backwards; }
 }
 @keyframes art-spin { to { transform: rotate(360deg); } }
+@keyframes art-horn { from { opacity: 0.86; } to { opacity: 1; } }
 @keyframes art-sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
 @keyframes art-rock { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
 @keyframes art-breathe { from { transform: scale(0.98); } to { transform: scale(1.04); } }

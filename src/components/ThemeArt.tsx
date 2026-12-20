@@ -1,5 +1,6 @@
 import { memo, type CSSProperties, type ReactNode } from 'react';
 import type { ThemeId } from '@/config/themes';
+import { Unicorn } from './Unicorn';
 
 /** Moving artwork for each theme, drawn around the edges so clothes stay clear in the middle. Colours come from the theme. */
 const A = 'var(--art-1)', B = 'var(--art-2)', C = 'var(--art-3)', D = 'var(--art-4)';
@@ -15,6 +16,11 @@ const Swirl = ({ x, y, rings, from, step, tones, dir = 1 }: { x: number; y: numb
     })}
   </>
 );
+
+/** `hero` is for screens with nothing in front of the artwork. */
+interface SceneProps {
+  hero?: boolean;
+}
 
 const Star = ({ x, y, r, fill, wait }: { x: number; y: number; r: number; fill: string; wait: number }) => {
   const k = r * 0.16;
@@ -35,20 +41,24 @@ const Night = () => (
   </>
 );
 
-const Ribbon = () => (
+const BANDS = [B, '#fff', A] as const;
+const Ribbon = ({ hero }: SceneProps) => (
   <>
-    <path className="art-sway" style={about(500, 250, 7)} fill={B} d="M455 270C380 430 250 520 190 680C150 790 175 880 120 1010L250 985L320 1040C345 880 330 790 390 660C440 550 490 430 520 290Z" />
-    <path className="art-sway" style={about(500, 250, 8, 3)} fill={B} d="M545 270C620 430 750 520 810 680C850 790 825 880 880 1010L750 985L680 1040C655 880 670 790 610 660C560 550 510 430 480 290Z" />
-    <g className="art-breathe" style={about(500, 250, 7)}>
-      <path fill={A} d="M500 250C380 80 190 -10 70 40C-40 90 -30 330 50 400C150 480 380 400 500 250Z" />
-      <path fill={D} d="M450 240C340 150 200 110 130 160C80 200 100 290 160 310C250 335 380 300 450 240Z" />
-      <path fill={C} d="M130 160C110 235 125 285 160 310C250 335 380 300 450 240C330 250 200 250 130 160Z" />
-      <path fill={A} d="M500 250C620 80 810 -10 930 40C1040 90 1030 330 950 400C850 480 620 400 500 250Z" />
-      <path fill={D} d="M550 240C660 150 800 110 870 160C920 200 900 290 840 310C750 335 620 300 550 240Z" />
-      <path fill={C} d="M870 160C890 235 875 285 840 310C750 335 620 300 550 240C670 250 800 250 870 160Z" />
+    {/* A satin rainbow, tied off behind the clouds. */}
+    <g className="art-breathe" style={about(420, 900, 10)}>
+      {BANDS.map((tone, i) => (
+        <circle key={i} cx="420" cy="900" r={760 - i * 62} fill="none" stroke={tone} strokeWidth="62" opacity=".55" />
+      ))}
     </g>
-    <rect x="428" y="176" width="144" height="150" rx="52" fill={B} />
-    <path d="M468 200C458 240 458 270 470 306M532 200C542 240 542 270 530 306" stroke={D} strokeWidth="8" strokeLinecap="round" fill="none" />
+    <Unicorn at={hero ? 'translate(330 205) scale(.98)' : 'translate(560 330) scale(.68)'} />
+    {([[110, 150, 34, D], [300, 70, 20, '#fff'], [60, 420, 22, '#fff'], [430, 170, 16, D], [480, 560, 22, D], [930, 90, 26, '#fff'], [250, 300, 14, '#fff']] as const).map(([x, y, r, f], i) => (
+      <Star key={i} x={x} y={y} r={r} fill={f} wait={i * 0.8} />
+    ))}
+    {([[-60, 800, 1.5, 11], [230, 850, 1.3, 14], [560, 830, 1.9, 12]] as const).map(([x, y, s, time], i) => (
+      <g key={i} className="art-drift" style={{ animationDuration: `${time}s`, animationDelay: `${-i * 4}s` }}>
+        <path d={puff} fill={i === 1 ? C : '#fff'} transform={`translate(${x} ${y}) scale(${s})`} />
+      </g>
+    ))}
   </>
 );
 
@@ -96,7 +106,7 @@ const HibiscusScene = () => (
 );
 
 const puff = 'M60 150C10 150 0 84 52 76C52 20 128 6 154 48C190 8 262 30 258 84C316 84 314 150 262 150Z';
-const Cloud = () => (
+const Cloud = ({ hero }: SceneProps) => (
   <>
     <circle cx="840" cy="170" r="94" fill={D} className="art-breathe" style={about(840, 170, 9)} />
     {([[-40, 60, 1.5, B, 64, 12], [560, 190, 1.35, A, 48, 30], [80, 400, 1, A, 72, 50], [640, 520, 1.15, B, 58, 8], [-60, 720, 1.7, A, 66, 40], [560, 790, 1.6, A, 54, 22]] as const).map(([x, y, s, fill, time, wait], i) => (
@@ -105,6 +115,15 @@ const Cloud = () => (
         <path d="M0 0H130M160 0H190" stroke={C} strokeWidth="7" strokeLinecap="round" transform={`translate(${x + 90 * s} ${y + 170 * s})`} />
       </g>
     ))}
+    {hero && (
+      <g className="art-sway" style={about(120, 900, 7)}>
+        <path d="M60 860C220 900 330 800 290 700C262 630 190 660 210 730C240 830 400 760 486 596" fill="none" stroke="#fff" strokeWidth="9" strokeDasharray="4 24" strokeLinecap="round" />
+        <path d="M780 330L430 500L532 552Z" fill="#fff" />
+        <path d="M780 330L532 552L548 668L606 590Z" fill="var(--accent)" />
+        <path d="M780 330L606 590L704 640Z" fill="#fff" />
+        <path d="M548 668L606 590L640 607Z" fill="var(--ink)" opacity=".55" />
+      </g>
+    )}
   </>
 );
 
@@ -177,13 +196,13 @@ const Sun = () => (
   </>
 );
 
-const SCENES: Record<ThemeId, () => ReactNode> = { night: Night, ribbon: Ribbon, hibiscus: HibiscusScene, cloud: Cloud, moon: Moon, leaf: Leaf, sun: Sun };
+const SCENES: Record<ThemeId, (p: SceneProps) => ReactNode> = { night: Night, ribbon: Ribbon, hibiscus: HibiscusScene, cloud: Cloud, moon: Moon, leaf: Leaf, sun: Sun };
 
-export const ThemeArt = memo(function ThemeArt({ theme, className = '', still }: { theme: ThemeId; className?: string; still?: boolean }) {
+export const ThemeArt = memo(function ThemeArt({ theme, className = '', still, hero }: { theme: ThemeId; className?: string; still?: boolean; hero?: boolean }) {
   const Scene = SCENES[theme];
   return (
     <svg aria-hidden viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" className={`pointer-events-none absolute inset-0 size-full ${still ? 'art-still' : ''} ${className}`}>
-      <Scene />
+      <Scene hero={hero} />
     </svg>
   );
 });

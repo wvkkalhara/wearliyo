@@ -7,7 +7,7 @@ import { takeShared, Uploader, UploadQueue } from '@/components/Uploader';
 import { Choices, Empty, Field, Go, IconButton, Sheet, useDesktop, usePage } from '@/components/ui';
 import { buildAround } from '@/lib/match';
 import { editItem, useApp } from '@/lib/store';
-import { starterPieces } from '@/shared/sampleCatalog';
+import { startersFor } from '@/shared/sampleCatalog';
 import { CATEGORIES, SEASONS, type Category, type WardrobeItem } from '@/shared/schemas';
 import type { Matchable } from '@/shared/matching';
 
@@ -276,6 +276,7 @@ function Starter({ onAdd }: { onAdd: () => void }) {
     buildAround(p.id);
     void go('/match');
   };
+  const wearer = useApp((s) => s.prefs.wearer);
   return (
     <div>
       <UploadQueue onOpen={() => undefined} />
@@ -293,7 +294,7 @@ function Starter({ onAdd }: { onAdd: () => void }) {
         </div>
       </div>
       <ul className="lazy-grid grid grid-cols-2 gap-x-3 gap-y-5 min-[480px]:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] lg:gap-x-5 lg:gap-y-7">
-        {starterPieces.map((p, i) => (
+        {startersFor(wearer).map((p, i) => (
           <li key={p.id}>
             <button type="button" onClick={() => wear(p)} className="pad block aspect-4/5 w-full rounded-md active:opacity-80">
               <GarmentImage piece={p} eager={i < 4} className="size-full p-[8%]" />

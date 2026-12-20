@@ -6,6 +6,8 @@ export interface Matchable extends GarmentTags {
   id: string;
   source: 'closet' | 'store' | 'sample';
   inLaundry?: boolean;
+  /** Starter pieces picked for this wearer. They are suggested ahead of close alternatives. */
+  favoured?: boolean;
   wearCount?: number;
   lastWornAt?: number;
 }
@@ -100,6 +102,8 @@ function explain(pieces: Matchable[], ctx: MatchContext, harmony: Harmony, weath
  * Deterministic matcher. Runs in the browser against IndexedDB and in the Worker with the same result.
  * Pieces in the laundry are skipped unless the person locked them.
  */
+const favour = (pieces: Matchable[]): number => (0.12 * pieces.filter((p) => p.favoured).length) / pieces.length;
+
 export function matchOutfits(items: Matchable[], ctx: MatchContext, limit = 6): Outfit[] {
   const now = ctx.now ?? Date.now();
   const context = { ...ctx, now };
@@ -129,7 +133,7 @@ export function matchOutfits(items: Matchable[], ctx: MatchContext, limit = 6): 
     for (const bottom of under) {
       for (const shoe of shoes) {
         const pieces = [top, bottom, shoe].filter((p): p is Matchable => p !== null);
-        if (pieces.length) found.push({ pieces, s: scoreOutfit(pieces, context).score });
+        if (pieces.length) found.push({ pieces, s: scoreOutfit(pieces, context).score + favour(pieces) });
       }
     }
   }
@@ -147,7 +151,7 @@ export function matchOutfits(items: Matchable[], ctx: MatchContext, limit = 6): 
   const random = rng(ctx.seed ?? 1);
   const best = (base: Matchable[], options: Matchable[]): Matchable | undefined =>
     options
-      .map((o) => ({ o, s: scoreOutfit([...base, o], context).score + random() * 0.04 }))
+      .map((o) => ({ o, s: scoreOutfit([...base, o], context).score + favour([o]) + random() * 0.04 }))
       .sort((a, b) => b.s - a.s)[0]?.o;
 
   const avoid = new Set(ctx.avoid ?? []);

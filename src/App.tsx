@@ -1,6 +1,7 @@
 import { Component, Suspense, useEffect, type ReactNode } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { Consent } from './components/Consent';
+import { Welcome, useWelcome } from './components/Welcome';
 import { Empty, Go, Loading, Toasts, useDesktop, usePage } from './components/ui';
 import { registerWebMcp } from './lib/webmcp';
 import { useApp } from './lib/store';
@@ -58,9 +59,11 @@ export function App() {
     document.documentElement.dataset.pad = pad;
   }, [pad]);
   useEffect(() => paintTheme(theme), [theme]);
+  const welcome = useWelcome(pathname);
   const Shell = desktop ? DesktopShell : MobileShell;
   return (
     <>
+      <div inert={welcome.open} className="contents">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-canvas">
         Skip to content
       </a>
@@ -76,8 +79,10 @@ export function App() {
           </Suspense>
         </Guard>
       </Shell>
+      {!welcome.open && <Consent />}
+      </div>
+      {welcome.open && <Welcome onDone={welcome.close} />}
       <Toasts />
-      <Consent />
     </>
   );
 }
