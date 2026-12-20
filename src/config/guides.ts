@@ -24,7 +24,7 @@ export const guides: Guide[] = [
     readMinutes: 5,
     published: '2026-11-10',
     updated: '2026-12-12',
-    image: '/guides/twill-hoodie.webp',
+    image: '/img/guides/twill-hoodie.webp',
     imageAlt: 'Bone hoodie with a woven twill print, front view',
     sections: [
       { heading: 'Start with what you wore last month', body: ['Skip the empty-the-closet exercise. Write down what you wore in the last four weeks. Those pieces already passed the only test that matters, and there are usually fewer than 25 of them.', 'Everything else goes to one side of the rail. You are not throwing it out. You are finding out whether you miss it.'] },
@@ -41,7 +41,7 @@ export const guides: Guide[] = [
     readMinutes: 4,
     published: '2026-11-14',
     updated: '2026-12-12',
-    image: '/guides/frond-crewneck.webp',
+    image: '/img/guides/frond-crewneck.webp',
     imageAlt: 'Green crewneck with a pale palm frond print, front view',
     sections: [
       { heading: 'Neutral anchor', body: ['One colour, everything else neutral. A rust knit with black trousers. A blue shirt with stone chinos. It is the easiest approach and it almost never fails, because nothing competes with the colour.', 'Navy, dark denim, olive, tan and charcoal all behave as neutrals in clothes, even though they are technically colours.'] },
@@ -58,7 +58,7 @@ export const guides: Guide[] = [
     readMinutes: 3,
     published: '2026-11-20',
     updated: '2026-12-12',
-    image: '/guides/oruwa-tee.webp',
+    image: '/img/guides/oruwa-tee.webp',
     imageAlt: 'Ivory heavyweight tee with a sailing canoe print, front view',
     sections: [
       { heading: 'GSM is weight, not quality', body: ['GSM stands for grams per square metre. It tells you how much a square metre of the fabric weighs. Heavier cloth holds its shape and hides what is underneath. Lighter cloth breathes and drapes. Neither is better.'] },
@@ -74,7 +74,7 @@ export const guides: Guide[] = [
     readMinutes: 3,
     published: '2026-11-26',
     updated: '2026-12-12',
-    image: '/guides/monsoon-tee.webp',
+    image: '/img/guides/monsoon-tee.webp',
     imageAlt: 'Black tee with a monsoon rain print, front view',
     sections: [
       { heading: 'Wash cold and inside out', body: ['Friction wears prints more than water does. Turning the garment inside out means the drum rubs the plain side. Thirty degrees or colder is enough for anything that is not actually dirty.'] },
